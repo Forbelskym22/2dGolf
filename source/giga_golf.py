@@ -12,6 +12,11 @@ class ball():
         
 ball = ball("white",400,400,10)
 while True:
+    angle = math.atan2(pygame.mouse.get_pos()[0]-ball.y, pygame.mouse.get_pos()[1]-ball.x)
+    print(angle)
+    
+    
+    
     screen.fill("chartreuse3")
     ball.draw(screen)
     for event in pygame.event.get():
