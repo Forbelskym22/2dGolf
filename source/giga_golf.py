@@ -17,6 +17,7 @@ while True:
     if menu:
         screen.fill("white")
         
+
         pygame.draw.rect(screen, "black", start_button)
         if start_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
             menu= False 
@@ -29,10 +30,10 @@ while True:
     
     if game:
         ball_angle = math.atan2(pygame.mouse.get_pos()[0]-ball.y, pygame.mouse.get_pos()[1]-ball.x)
+        ball_angle *= 180/math.pi
+        a=ball.y-pygame.mouse.get_pos()[1]
+        b=pygame.mouse.get_pos()[0]-ball.x
         print(ball_angle)
-        
-        
-        
         screen.fill("chartreuse3")
         ball.draw(screen)
     
