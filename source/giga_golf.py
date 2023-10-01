@@ -20,10 +20,11 @@ ball = ball("white",400,400,10)
 min_power = 1
 max_power = 100
 current_power = min_power
-power_increment = 1
-increasing_power = True 
+power_increment = 0.05
+increasing_power = True
 
 while True:
+    red = (255, 0, 0)
     if menu:
         screen.fill("white")
 
@@ -43,15 +44,16 @@ while True:
         if right_mouse_pressed:
                 if increasing_power:
                     current_power += power_increment
-                    print(current_power)
+                    #print(current_power)
                     if current_power >= max_power:
                         increasing_power = False
-                else:
-                    current_power -= power_increment
-                    print(current_power)
-                    if current_power <= min_power:
-                        increasing_power = True
-
+        else:
+            current_power -= power_increment
+            #print(current_power)
+            if current_power <= min_power:
+                increasing_power = True
+        
+        
         
         ball_angle = math.atan2(pygame.mouse.get_pos()[0]-ball.y, pygame.mouse.get_pos()[1]-ball.x)
         a=100*math.cos(ball_angle)
@@ -68,7 +70,9 @@ while True:
         rect_y = 750
         pygame.draw.rect(screen, white, (rect_x, rect_y, rect_width, rect_height))
 
-            
+        procenta_vyplneni = (current_power - min_power) / (max_power - min_power)
+        sirka_vyplneni = int(rect_width * procenta_vyplneni)
+        pygame.draw.rect(screen, red, (rect_x + rect_width - sirka_vyplneni, rect_y, sirka_vyplneni, rect_height))
 
     
     
