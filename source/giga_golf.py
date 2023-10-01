@@ -1,3 +1,4 @@
+from re import A
 import pygame,sys,time,math
 resolution= resolution_x,resolution_y = 800, 800
 screen = pygame.display.set_mode(resolution)
@@ -30,13 +31,13 @@ while True:
     
     if game:
         ball_angle = math.atan2(pygame.mouse.get_pos()[0]-ball.y, pygame.mouse.get_pos()[1]-ball.x)
-        ball_angle *= 180/math.pi
-        a=ball.y-pygame.mouse.get_pos()[1]
-        b=pygame.mouse.get_pos()[0]-ball.x
+        a=100*math.cos(ball_angle)
+        b=100*math.sin(ball_angle)
         print(ball_angle)
         screen.fill("chartreuse3")
+        pygame.draw.line(screen,"black",(ball.x,ball.y),[ball.x+b,ball.y+a],5)
         ball.draw(screen)
-    
+        
     
     
     
