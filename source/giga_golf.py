@@ -95,8 +95,8 @@ while True:
         pygame.draw.line(screen,"white",(ball.x,ball.y),[ball.x+shot_x,ball.y+shot_y],5) 
         #střelba
         
-        
-        
+        #ball.x = ball.x + 1
+        #ball.y = ball.y + 1
         
         #power
         pygame.draw.rect(screen, "white", (rect_x, rect_y, rect_width, rect_height))   
@@ -104,8 +104,12 @@ while True:
         sirka_vyplneni = int(rect_width * procenta_vyplneni)
         pygame.draw.rect(screen, red, (rect_x + rect_width - sirka_vyplneni, rect_y, sirka_vyplneni, rect_height))
 
-    
-    
+        ball.x = ball.x + 1
+
+
+        if ball.x == max(0, min(ball.x, resolution_x)):
+            print("giashdbfojsdhbgf")
+        ball.y = max(0, min(ball.y, resolution_y))
     
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
