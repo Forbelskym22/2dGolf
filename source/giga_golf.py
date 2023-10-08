@@ -47,8 +47,10 @@ while True:
                     #print(current_power)
                     if current_power >= max_power:
                         increasing_power = False
-        else:
+                    
+        elif current_power > 0:
             current_power -= power_increment
+            increasing_power = True
             #print(current_power)
             if current_power <= min_power:
                 increasing_power = True
