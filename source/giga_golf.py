@@ -15,13 +15,14 @@ class ball():
 
     def draw(self, surface):
         pygame.draw.circle(screen, self.color, (self.x,self.y), self.radius)
-    
-        
+
 
 pause = True
-menu=False
-game=True
-start_button= pygame.Rect((resolution_x/2)-125,(resolution_y/2)-40,250,80)
+menu=True
+menu2 = False
+game=False
+start_button = pygame.Rect((resolution_x/3)-180,(resolution_y/2)+40,250,80)
+multiplayer_button = pygame.Rect((resolution_x/3)+200,(resolution_y/2)+40,250,80)
 ball = ball("white",400,400,10)
 
 
@@ -48,9 +49,16 @@ while True:
 
         pygame.draw.rect(screen, "black", start_button)
         if start_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
-            menu= False 
+            menu= False
             game = True
-    
+        pygame.draw.rect(screen, "black", multiplayer_button)
+        if multiplayer_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
+            menu = False
+            game = False
+            menu2 = True
+
+    if menu2:
+        screen.fill("blue")
     
     
     
