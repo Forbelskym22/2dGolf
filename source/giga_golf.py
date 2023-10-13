@@ -18,9 +18,9 @@ class ball():
 
 
 pause = True
-menu=True
+menu=False
 menu2 = False
-game=False
+game=True
 start_button = pygame.Rect((resolution_x/3)-180,(resolution_y/2)+40,250,80)
 multiplayer_button = pygame.Rect((resolution_x/3)+200,(resolution_y/2)+40,250,80)
 players2_button = pygame.Rect((resolution_x/2)-350,(resolution_y/2)+40,200,80)
@@ -28,8 +28,6 @@ players3_button = pygame.Rect((resolution_x/2)-100,(resolution_y/2)+40,200,80)
 players4_button = pygame.Rect((resolution_x/2)+150,(resolution_y/2)+40,200,80)
 
 
-font = pygame.font.Font(None,20)
-text1 = font.render("Singleplayer", True, "white")
 
 ball = ball("white",400,400,10)
 
@@ -109,17 +107,17 @@ while True:
         
         
         ball_angle = math.atan2(pygame.mouse.get_pos()[0]-ball.y, pygame.mouse.get_pos()[1]-ball.x)
-        a=100*math.cos(ball_angle)
-        b=100*math.sin(ball_angle)
+        
         
         #print(ball_angle)
         screen.fill("chartreuse3")
         if ball.moving == False:
             shot_x = current_power*math.cos(ball_angle)
             shot_y = current_power*math.sin(ball_angle)
-        
-        
-        pygame.draw.line(screen,"black",(ball.x,ball.y),[ball.x+b,ball.y+a],5)
+        if not ball.moving:
+            a=100*math.cos(ball_angle)
+            b=100*math.sin(ball_angle)
+            pygame.draw.line(screen,"black",(ball.x,ball.y),[ball.x+b,ball.y+a],5)
         ball.draw(screen)
         pygame.draw.line(screen,"white",(ball.x,ball.y),[ball.x+shot_x,ball.y+shot_y],5)
 
@@ -128,7 +126,8 @@ while True:
             ball.velocity = (shot_x, shot_y)
             ball.moving = True
 
-
+        
+            
         #odrážení od hran
         if ball.moving == True:
             ball.x += ball.velocity[0]
