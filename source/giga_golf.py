@@ -30,14 +30,14 @@ players4_button = pygame.Rect((resolution_x/2)+150,(resolution_y/2)+40,200,80)
 
 
 ball = ball("white",400,400,10)
-
-
-min_power = 0.7
-max_power = 5
+fps=140
+clock=pygame.time.Clock()
+min_power = 1
+max_power = 10
 current_power = min_power
-power_increment = 0.005
+power_increment = 0.05
 increasing_power = True
-
+diameter_cur=100
 rect_width = 250
 rect_height = 50
 rect_x = resolution_x - rect_width
@@ -115,9 +115,10 @@ while True:
             shot_x = current_power*math.cos(ball_angle)
             shot_y = current_power*math.sin(ball_angle)
         if not ball.moving:
-            a=100*math.cos(ball_angle)
-            b=100*math.sin(ball_angle)
+            a=diameter_cur*math.cos(ball_angle)
+            b=diameter_cur*math.sin(ball_angle)
             pygame.draw.line(screen,"black",(ball.x,ball.y),[ball.x+b,ball.y+a],5)
+            pygame.draw.line(screen,"red",(ball.x,ball.y),[ball.x+diameter_cur,ball.y+diameter_cur],5)
         ball.draw(screen)
         pygame.draw.line(screen,"white",(ball.x,ball.y),[ball.x+shot_x,ball.y+shot_y],5)
 
@@ -125,9 +126,19 @@ while True:
         if pygame.mouse.get_pressed()[0]:
             ball.velocity = (shot_x, shot_y)
             ball.moving = True
-
+        #tření
+        if ball.moving:
+            ball.velocity= (ball.velocity[0]*ball.friction,ball.velocity[1]*ball.friction)
         
-            
+        #zastavování
+        if abs(ball.velocity[0])<0.1 and abs(ball.velocity[1])<0.1 and ball.moving :
+                ball.moving = False
+                ball.velocity = (0,0)
+                time.sleep(1)
+                increasing_power=True
+
+
+
         #odrážení od hran
         if ball.moving == True:
             ball.x += ball.velocity[0]
@@ -146,7 +157,7 @@ while True:
 
         
 
-    
+    clock.tick(fps)
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
