@@ -85,7 +85,6 @@ while True:
         if start_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
             menu= False
             game = True
-
         pygame.draw.rect(screen, "black", multiplayer_button) #MULTIPLAYER
         screen.blit(text2, textrect2)
         screen.blit(text1, textrect1)
@@ -93,27 +92,24 @@ while True:
         if multiplayer_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
             menu = False
             menu2 = True
-
     if menu2:
+        if pause: 
+            time.sleep(0.5)
+            pause = False
         screen.fill("blue")
-        
         pygame.draw.rect(screen, "black", players2_button)
         if players2_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
             menu2 = False
             game = True
-
         pygame.draw.rect(screen, "black", players3_button)
         if players3_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
             menu2 = False
             game = True
-
         pygame.draw.rect(screen, "black", players4_button)
         if players4_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
             menu2 = False
             game = True
-    
     if game:
-        
         if pause: 
             time.sleep(0.5)
             pause = False
@@ -154,7 +150,7 @@ while True:
         ball.draw(screen)
         basic_hole.draw(screen)
         #střelba
-        if pygame.mouse.get_pressed()[0]:
+        if not ball.moving and pygame.mouse.get_pressed()[0]:
             ball.velocity = (shot_x, shot_y)
             ball.moving = True
         #tření
