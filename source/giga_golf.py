@@ -14,7 +14,8 @@ class ball():
         self.friction = 0.99
         self.velocity = (0,0)
         self.moving = False
-
+        self.shots = 0
+        
     def draw(self, screen):
         pygame.draw.circle(screen, self.color, (self.x,self.y), self.radius)
 
@@ -110,6 +111,7 @@ while True:
             menu2 = False
             game = True
     if game:
+        
         if pause: 
             time.sleep(0.5)
             pause = False
@@ -134,7 +136,6 @@ while True:
         
         #print(ball_angle)
         screen.fill("chartreuse3")
-
         if ball.moving == False:
             shot_x = current_power*math.cos(ball_angle)
             shot_y = current_power*math.sin(ball_angle)
@@ -153,6 +154,14 @@ while True:
         if not ball.moving and pygame.mouse.get_pressed()[0]:
             ball.velocity = (shot_x, shot_y)
             ball.moving = True
+            ball.shots +=1
+        #výpis počtu střel
+        num=ball.shots
+        shots_text = font.render(str(num),True,(255,255,255))
+        shots_rect = shots_text.get_rect()
+        screen.blit(shots_text,shots_rect)
+        
+        
         #tření
         if ball.moving:
             ball.velocity= (ball.velocity[0]*ball.friction,ball.velocity[1]*ball.friction)
