@@ -48,10 +48,21 @@ players3_button = pygame.Rect((resolution_x/2)-100,(resolution_y/2)+40,200,80)
 players4_button = pygame.Rect((resolution_x/2)+150,(resolution_y/2)+40,200,80)
 #----
 font = pygame.font.SysFont('',40,italic=False,bold=False)
+font2 = pygame.font.SysFont('',100,italic=False,bold=True)
+#---
+text = font2.render('GIGAGOLF',True,("Black"))
+textrect = text.get_rect()
+textrect.center = ((resolution_x/2),(resolution_y/2)-200)
+
 #---
 text1 = font.render('PLAY',True,(255,255,255))
-textrect = text1.get_rect()
-textrect.center = ((resolution_x/3)-55,(resolution_y/2)+80)
+textrect1 = text1.get_rect()
+textrect1.center = ((resolution_x/3)-55,(resolution_y/2)+80)
+#---
+text2 = font.render('MULTIPLAYER',True,(255,255,255))
+textrect2 = text2.get_rect()
+textrect2.center = ((resolution_x/3)+325,(resolution_y/2)+80)
+
 
 
 fps=140
@@ -71,12 +82,14 @@ while True:
     if menu:
         screen.fill("white")
         pygame.draw.rect(screen, "black", start_button) #SINGLEPLAYER
-        screen.blit(text1, textrect)
         if start_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
             menu= False
             game = True
 
         pygame.draw.rect(screen, "black", multiplayer_button) #MULTIPLAYER
+        screen.blit(text2, textrect2)
+        screen.blit(text1, textrect1)
+        screen.blit(text, textrect)
         if multiplayer_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
             menu = False
             menu2 = True
