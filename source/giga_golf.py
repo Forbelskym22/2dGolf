@@ -1,5 +1,6 @@
 from re import A
 import pygame,sys,time,math,random
+pygame.init()
 
 resolution= resolution_x,resolution_y = 800, 800
 screen = pygame.display.set_mode(resolution)
@@ -34,17 +35,23 @@ def collision(x,y,radius,x1,y1,radius1):
     if diagonal <= (radius1+radius)**2:
         ball.color=(random.randint(1,255),random.randint(1,255),random.randint(1,255))
 
+
 pause = True
-menu = False
+menu = True
 menu2 = False
-game =True
+game = False
 
 start_button = pygame.Rect((resolution_x/3)-180,(resolution_y/2)+40,250,80)
 multiplayer_button = pygame.Rect((resolution_x/3)+200,(resolution_y/2)+40,250,80)
 players2_button = pygame.Rect((resolution_x/2)-350,(resolution_y/2)+40,200,80)
 players3_button = pygame.Rect((resolution_x/2)-100,(resolution_y/2)+40,200,80)
 players4_button = pygame.Rect((resolution_x/2)+150,(resolution_y/2)+40,200,80)
-
+#----
+font = pygame.font.SysFont('',40,italic=False,bold=False)
+#---
+text1 = font.render('PLAY',True,(255,255,255))
+textrect = text1.get_rect()
+textrect.center = ((resolution_x/3)-55,(resolution_y/2)+80)
 
 
 fps=140
@@ -63,13 +70,13 @@ rect_y = 750
 while True:
     if menu:
         screen.fill("white")
-
-        pygame.draw.rect(screen, "black", start_button)
+        pygame.draw.rect(screen, "black", start_button) #SINGLEPLAYER
+        screen.blit(text1, textrect)
         if start_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
             menu= False
             game = True
 
-        pygame.draw.rect(screen, "black", multiplayer_button)
+        pygame.draw.rect(screen, "black", multiplayer_button) #MULTIPLAYER
         if multiplayer_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
             menu = False
             menu2 = True
