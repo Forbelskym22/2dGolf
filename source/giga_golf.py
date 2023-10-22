@@ -1,5 +1,5 @@
 from re import A
-import pygame,sys,time,math
+import pygame,sys,time,math,random
 
 resolution= resolution_x,resolution_y = 800, 800
 screen = pygame.display.set_mode(resolution)
@@ -14,9 +14,25 @@ class ball():
         self.velocity = (0,0)
         self.moving = False
 
-    def draw(self, surface):
+    def draw(self, screen):
         pygame.draw.circle(screen, self.color, (self.x,self.y), self.radius)
 
+class hole():
+    def __init__(self,x,y,radius):
+        self.color= "black"
+        self.x=x
+        self.y=y
+        self.radius= radius
+    def draw(self, screen):
+        pygame.draw.circle(screen, self.color, (self.x,self.y), self.radius)
+
+ball = ball("white",400,400,10)
+basic_hole= hole(410,410,12)      
+
+def collision(x,y,radius,x1,y1,radius1):
+    diagonal=(x-x1)**2+(y-y1)**2  #diagonal to the power of 2
+    if diagonal <= (radius1+radius)**2:
+        ball.color=(random.randint(1,255),random.randint(1,255),random.randint(1,255))
 
 pause = True
 menu = False
@@ -31,7 +47,6 @@ players4_button = pygame.Rect((resolution_x/2)+150,(resolution_y/2)+40,200,80)
 
 
 
-ball = ball("white",400,400,10)
 fps=140
 clock=pygame.time.Clock()
 min_power = 1
@@ -114,8 +129,10 @@ while True:
         #power
             pygame.draw.line(screen,"red",(ball.x,ball.y),[ball.x+shot_x*max_power,ball.y+shot_y*max_power],5)
         
-        ball.draw(screen)
 
+        collision(ball.x,ball.y,ball.radius,basic_hole.x,basic_hole.y,basic_hole.radius)
+        ball.draw(screen)
+        basic_hole.draw(screen)
         #střelba
         if pygame.mouse.get_pressed()[0]:
             ball.velocity = (shot_x, shot_y)
