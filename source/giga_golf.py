@@ -37,33 +37,46 @@ def collision(x,y,radius,x1,y1,radius1):
         ball.color=(random.randint(1,255),random.randint(1,255),random.randint(1,255))
 
 
-pause = True
-menu = True
-menu2 = False
-game = False
-
-start_button = pygame.Rect((resolution_x/3)-180,(resolution_y/2)+40,250,80)
+cosmetics_button = pygame.Rect((resolution_x/3)-180,(resolution_y/2)+40,250,80)
 multiplayer_button = pygame.Rect((resolution_x/3)+200,(resolution_y/2)+40,250,80)
-players2_button = pygame.Rect((resolution_x/2)-350,(resolution_y/2)+40,200,80)
-players3_button = pygame.Rect((resolution_x/2)-100,(resolution_y/2)+40,200,80)
-players4_button = pygame.Rect((resolution_x/2)+150,(resolution_y/2)+40,200,80)
+#---- MENU_2
+players1_button = pygame.Rect((resolution_x/2)-125,(resolution_y/2)+250,250,80)
+players2_button = pygame.Rect((resolution_x/2)-125,(resolution_y/2)-300,250,80)
+players3_button = pygame.Rect((resolution_x/2)-125,(resolution_y/2)-200,250,80)
+players4_button = pygame.Rect((resolution_x/2)-125,(resolution_y/2)-100,250,80)
 #----
 font = pygame.font.SysFont('',40,italic=False,bold=False)
 font2 = pygame.font.SysFont('',100,italic=False,bold=True)
+font3 = pygame.font.SysFont('',70, italic = False, bold = False)
 #---
 text = font2.render('GIGAGOLF',True,("Black"))
 textrect = text.get_rect()
 textrect.center = ((resolution_x/2),(resolution_y/2)-200)
-
 #---
-text1 = font.render('PLAY',True,(255,255,255))
+sectext = font3.render('CHOOSE YOUR GAMING MODE',True,("Black"))
+sectextrect = sectext.get_rect()
+sectextrect.center = ((resolution_x/2),(resolution_y/2)+120)
+#---
+text1 = font.render('COSMETICS',True,(255,255,255))
 textrect1 = text1.get_rect()
 textrect1.center = ((resolution_x/3)-55,(resolution_y/2)+80)
 #---
-text2 = font.render('MULTIPLAYER',True,(255,255,255))
+text2 = font.render('PLAY',True,(255,255,255))
 textrect2 = text2.get_rect()
 textrect2.center = ((resolution_x/3)+325,(resolution_y/2)+80)
-
+#---
+player1 = font.render('1 PLAYER',True,(255,255,255))
+textrect3 = player1.get_rect()
+textrect3.center = ((resolution_x/2),(resolution_y/2)+290)
+player2 = font.render('2 PLAYER',True,(255,255,255))
+textrect4 = player2.get_rect()
+textrect4.center = ((resolution_x/2),(resolution_y/2)-260)
+player3 = font.render('3 PLAYER',True,(255,255,255))
+textrect5 = player3.get_rect()
+textrect5.center = ((resolution_x/2),(resolution_y/2)-160)
+player4 = font.render('4 PLAYER',True,(255,255,255))
+textrect6 = player4.get_rect()
+textrect6.center = ((resolution_x/2),(resolution_y/2)-60)
 
 
 fps=140
@@ -78,15 +91,20 @@ rect_width = 250
 rect_height = 50
 rect_x = resolution_x - rect_width
 rect_y = 750
+#----
+pause = True
+menu = True
+menu2 = False
+game = False
 
 while True:
     if menu:
         screen.fill("white")
-        pygame.draw.rect(screen, "black", start_button) #SINGLEPLAYER
-        if start_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
+        pygame.draw.rect(screen, "black", cosmetics_button) #COSMETICS
+        if cosmetics_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
             menu= False
             game = True
-        pygame.draw.rect(screen, "black", multiplayer_button) #MULTIPLAYER
+        pygame.draw.rect(screen, "black", multiplayer_button) #GAME
         screen.blit(text2, textrect2)
         screen.blit(text1, textrect1)
         screen.blit(text, textrect)
@@ -94,10 +112,11 @@ while True:
             menu = False
             menu2 = True
     if menu2:
-        if pause: 
-            time.sleep(0.5)
-            pause = False
-        screen.fill("blue")
+        screen.fill("white")
+        pygame.draw.rect(screen, "black", players1_button)
+        if players1_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
+            menu2 = False
+            game = True
         pygame.draw.rect(screen, "black", players2_button)
         if players2_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
             menu2 = False
@@ -107,6 +126,11 @@ while True:
             menu2 = False
             game = True
         pygame.draw.rect(screen, "black", players4_button)
+        screen.blit(player1, textrect3)
+        screen.blit(player2, textrect4)
+        screen.blit(player3, textrect5)
+        screen.blit(player4, textrect6)
+        screen.blit(sectext,sectextrect)
         if players4_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
             menu2 = False
             game = True
