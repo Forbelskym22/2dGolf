@@ -35,7 +35,12 @@ def collision(ball,hole):
     diagonal=(ball.x-hole.x)**2+(ball.y-hole.y)**2  #diagonal to the power of 2
     if diagonal <= (hole.radius+ball.radius)**2:
         ball.color=(random.randint(1,255),random.randint(1,255),random.randint(1,255))
+def border_collision(ball):
+    if ball.x - ball.radius < 0 or ball.x + ball.radius > resolution_x:
+                ball.velocity = (-ball.velocity[0], ball.velocity[1])
 
+    if ball.y - ball.radius < 0 or ball.y + ball1.radius > resolution_y:
+                ball.velocity = (ball.velocity[0], -ball.velocity[1])
 
 
 
@@ -218,16 +223,12 @@ while True:
 
 
 
-        #odrážení od hran
-        if ball1.moving == True:
+        #pohyb míčku
+        if ball1.moving :
             ball1.x += ball1.velocity[0]
             ball1.y += ball1.velocity[1]
-
-            if ball1.x - ball1.radius < 0 or ball1.x + ball1.radius > resolution_x:
-                ball1.velocity = (-ball1.velocity[0], ball1.velocity[1])
-
-            if ball1.y - ball1.radius < 0 or ball1.y + ball1.radius > resolution_y:
-                ball1.velocity = (ball1.velocity[0], -ball1.velocity[1])
+        #odrážení od hran
+            border_collision(ball1)
         
     clock.tick(fps)
     for event in pygame.event.get():
