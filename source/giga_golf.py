@@ -28,13 +28,16 @@ class hole():
     def draw(self, screen):
         pygame.draw.circle(screen, self.color, (self.x,self.y), self.radius)
 
-ball = ball("white",400,400,10)
+ball1 = ball("white",400,400,10)
 basic_hole= hole(410,410,12)      
 
-def collision(x,y,radius,x1,y1,radius1):
-    diagonal=(x-x1)**2+(y-y1)**2  #diagonal to the power of 2
-    if diagonal <= (radius1+radius)**2:
+def collision(ball,hole):
+    diagonal=(ball.x-hole.x)**2+(ball.y-hole.y)**2  #diagonal to the power of 2
+    if diagonal <= (hole.radius+ball.radius)**2:
         ball.color=(random.randint(1,255),random.randint(1,255),random.randint(1,255))
+
+
+
 
 
 cosmetics_button = pygame.Rect((resolution_x/3)-180,(resolution_y/2)+40,250,80)
@@ -156,9 +159,9 @@ while True:
             time.sleep(0.5)
             pause = False
         
-        #pygame.draw.line(screen,"black",(ball.x,ball.y),[ball.shot_x,ball.shot_y],5)
+        #pygame.draw.line(screen,"black",(ball1.x,ball1.y),[ball1.shot_x,ball1.shot_y],5)
         right_mouse_pressed = pygame.mouse.get_pressed()[2]
-        if right_mouse_pressed and not ball.moving:
+        if right_mouse_pressed and not ball1.moving:
                 if increasing_power:
                     current_power += power_increment
                     #print(current_power)
@@ -172,59 +175,59 @@ while True:
             if current_power <= min_power:
                 increasing_power = True
         
-        ball_angle = math.atan2(pygame.mouse.get_pos()[1]-ball.y, pygame.mouse.get_pos()[0]-ball.x)
+        ball_angle = math.atan2(pygame.mouse.get_pos()[1]-ball1.y, pygame.mouse.get_pos()[0]-ball1.x)
         
         #print(ball_angle)
         screen.fill("chartreuse3")
-        if ball.moving == False:
+        if ball1.moving == False:
             shot_x = current_power*math.cos(ball_angle)
             shot_y = current_power*math.sin(ball_angle)
-        if not ball.moving:
+        if not ball1.moving:
             strana_x=diameter_cur*math.cos(ball_angle)
             strana_y=diameter_cur*math.sin(ball_angle)
-            pygame.draw.line(screen,"black",(ball.x,ball.y),[ball.x+strana_x,ball.y+strana_y],5)
+            pygame.draw.line(screen,"black",(ball1.x,ball1.y),[ball1.x+strana_x,ball1.y+strana_y],5)
         #power
-            pygame.draw.line(screen,"red",(ball.x,ball.y),[ball.x+shot_x*max_power,ball.y+shot_y*max_power],5)
+            pygame.draw.line(screen,"red",(ball1.x,ball1.y),[ball1.x+shot_x*max_power,ball1.y+shot_y*max_power],5)
         
 
-        collision(ball.x,ball.y,ball.radius,basic_hole.x,basic_hole.y,basic_hole.radius)
-        ball.draw(screen)
+        collision(ball1,basic_hole)
+        ball1.draw(screen)
         basic_hole.draw(screen)
         #střelba
-        if not ball.moving and pygame.mouse.get_pressed()[0]:
-            ball.velocity = (shot_x, shot_y)
-            ball.moving = True
-            ball.shots +=1
+        if not ball1.moving and pygame.mouse.get_pressed()[0]:
+            ball1.velocity = (shot_x, shot_y)
+            ball1.moving = True
+            ball1.shots +=1
         #výpis počtu střel
-        num=ball.shots
+        num=ball1.shots
         shots_text = font.render(str(num),True,(255,255,255))
         shots_rect = shots_text.get_rect()
         screen.blit(shots_text,shots_rect)
         
         
         #tření
-        if ball.moving:
-            ball.velocity= (ball.velocity[0]*ball.friction,ball.velocity[1]*ball.friction)
+        if ball1.moving:
+            ball1.velocity= (ball1.velocity[0]*ball1.friction,ball1.velocity[1]*ball1.friction)
         
         #zastavování
-        if abs(ball.velocity[0])<0.1 and abs(ball.velocity[1])<0.1 and ball.moving :
-                ball.moving = False
-                ball.velocity = (0,0)
+        if abs(ball1.velocity[0])<0.1 and abs(ball1.velocity[1])<0.1 and ball1.moving :
+                ball1.moving = False
+                ball1.velocity = (0,0)
                 time.sleep(1)
                 increasing_power=True
 
 
 
         #odrážení od hran
-        if ball.moving == True:
-            ball.x += ball.velocity[0]
-            ball.y += ball.velocity[1]
+        if ball1.moving == True:
+            ball1.x += ball1.velocity[0]
+            ball1.y += ball1.velocity[1]
 
-            if ball.x - ball.radius < 0 or ball.x + ball.radius > resolution_x:
-                ball.velocity = (-ball.velocity[0], ball.velocity[1])
+            if ball1.x - ball1.radius < 0 or ball1.x + ball1.radius > resolution_x:
+                ball1.velocity = (-ball1.velocity[0], ball1.velocity[1])
 
-            if ball.y - ball.radius < 0 or ball.y + ball.radius > resolution_y:
-                ball.velocity = (ball.velocity[0], -ball.velocity[1])
+            if ball1.y - ball1.radius < 0 or ball1.y + ball1.radius > resolution_y:
+                ball1.velocity = (ball1.velocity[0], -ball1.velocity[1])
         
     clock.tick(fps)
     for event in pygame.event.get():
