@@ -43,6 +43,23 @@ def border_collision(ball):
 
     if ball.y - ball.radius < 0 or ball.y + ball1.radius > resolution_y:
                 ball.velocity = (ball.velocity[0], -ball.velocity[1])
+class button:
+    def __init__(self,x,y,side_a,side_b,text,t_color):
+        self.x=x
+        self.y=y
+        self.side_a=side_a
+        self.side_b=side_b
+        self.text=text
+        self.t_color=t_color
+
+def blackbutton(button,font):
+    text = font.render(button.text,True,(button.t_color))
+    textrect = text.get_rect()
+    textrect.center = (button.x+button.side_a/2),(button.y+button.side_b/2)
+    
+    button=(button.x,button.y,button.side_a,button.side_b)
+    pygame.draw.rect(screen,"black" , button)
+    screen.blit(text, textrect)
 
 def movement(ball):
             
@@ -138,11 +155,7 @@ max_power = 10
 current_power = min_power
 power_increment = 0.05
 increasing_power = True
-diameter_cur=100
-rect_width = 250
-rect_height = 50
-rect_x = resolution_x - rect_width
-rect_y = 750
+
 #----
 pause = True
 menu = True
@@ -229,7 +242,6 @@ while True:
             collision(ball1,basic_hole)
             ball1.draw(screen)
             basic_hole.draw(screen)
-        
     clock.tick(fps)
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
