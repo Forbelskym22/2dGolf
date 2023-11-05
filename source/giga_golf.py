@@ -61,6 +61,15 @@ def blackbutton(button,font):
     pygame.draw.rect(screen,"black" , button)
     screen.blit(text, textrect)
 
+class cube:
+    def __init__(self,x,y,color,heigth,width):
+        
+        self.x= x
+        self.y= y
+        self.color= color
+        self.width= width
+        self.height= heigth
+
 def movement(ball):
             
     ball_angle = math.atan2(pygame.mouse.get_pos()[1]-ball.y, pygame.mouse.get_pos()[0]-ball.x)
@@ -212,6 +221,7 @@ while True:
         if getback_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
             menu = True
             costume = False
+
     if game:
         
         if pause: 
