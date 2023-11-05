@@ -110,8 +110,11 @@ def movement(ball):
             increasing_power=True
     
         
-
-
+#---- CUBE
+cube1= cube(300,100,"black",30,20)
+cube2= cube(500,100,"Black",30,20)
+cube3= cube(700,100,"Black",30,20)
+#----
 cosmetics_button = pygame.Rect((resolution_x/3)-180,(resolution_y/2)+40,250,80)
 multiplayer_button = pygame.Rect((resolution_x/3)+200,(resolution_y/2)+40,250,80)
 #---- MENU_2
@@ -171,6 +174,7 @@ menu = True
 menu2 = False
 game = False
 costume = False
+player1color = True
 
 while True:
     if menu:
@@ -221,6 +225,41 @@ while True:
         if getback_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
             menu = True
             costume = False
+        if player1color:
+            pygame.draw.rect(screen,cube1.color, pygame.Rect(cube1.x-cube1.width/1.5,cube1.y,cube1.height,cube1.width))
+            pygame.draw.rect(screen,cube1.color, pygame.Rect(cube2.x-cube2.width/1.5,cube2.y,cube2.height,cube2.width))
+            pygame.draw.rect(screen,cube1.color, pygame.Rect(cube3.x-cube3.width/1.5,cube3.y,cube3.height,cube3.width))
+        
+            pygame.draw.rect(screen,"black", pygame.Rect(1080,400,250,250))
+    
+    
+    
+            if pygame.mouse.get_pressed()[0] and cube1.x-cube1.width/1.5<pygame.mouse.get_pos()[0]<cube1.x+cube1.width:
+                cube1.y= pygame.mouse.get_pos()[1]
+            if cube1.y>800-cube1.height/2:
+                cube1.y=800-cube1.height/2
+            if cube1.y<100:
+                cube1.y=100
+            
+            if pygame.mouse.get_pressed()[0] and cube2.x-cube2.width/1.5<pygame.mouse.get_pos()[0]<cube2.x+cube2.width:
+                cube2.y= pygame.mouse.get_pos()[1]
+            if cube2.y>800-cube2.height/2:
+                cube2.y=800-cube1.height/2
+            if cube2.y<100:
+                cube2.y=100
+        
+            if pygame.mouse.get_pressed()[0] and cube3.x-cube3.width/1.5<pygame.mouse.get_pos()[0]<cube3.x+cube3.width:
+                cube3.y= pygame.mouse.get_pos()[1]
+            if cube3.y>800-cube3.height/2:
+                cube3.y=800-cube3.height/2
+            if cube3.y<100:
+                cube3.y=100
+        
+        
+            color_r=(cube1.y-100)/2.686
+            color_g=(cube2.y-100)/2.686
+            color_b=(cube3.y-100)/2.686
+            ball.color=(color_r,color_g,color_b)
 
     if game:
         
