@@ -38,9 +38,9 @@ def collision(ball,hole):
     if diagonal <= (hole.radius+ball.radius)**2:
         ball.color=(random.randint(1,255),random.randint(1,255),random.randint(1,255))
 
-def ballcollision(ball,radius,x,y):
-    diagonal=(x-ball.x)**2+(y-ball.y)**2  #diagonal to the power of 2
-    if diagonal <= (radius+ball.radius)**2:
+def ballcollision(ball,ball1):
+    diagonal=(ball1.x-ball.x)**2+(ball1.y-ball.y)**2  #diagonal to the power of 2
+    if diagonal <= (ball1.radius+ball.radius)**2:
         ball2.color=(random.randint(1,255),random.randint(1,255),random.randint(1,255))
 
 def border_collision(ball):
@@ -304,7 +304,7 @@ while True:
             movement(ball1)
             border_collision(ball2)
             movement(ball2)
-            ballcollision(ball1,ball2.radius,ball2.x,ball2.y)
+            ballcollision(ball1,ball2)
             collision(ball1,basic_hole)
             ball1.draw(screen)
             ball2.draw(screen)
