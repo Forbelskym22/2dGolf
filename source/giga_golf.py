@@ -52,7 +52,7 @@ class button:
         self.text=text
         self.t_color=t_color
 
-def blackbutton(button,font):
+def blackbutton(button,font,a,b):
     text = font.render(button.text,True,(button.t_color))
     textrect = text.get_rect()
     textrect.center = (button.x+button.side_a/2),(button.y+button.side_b/2)
@@ -60,8 +60,10 @@ def blackbutton(button,font):
     button=(button.x,button.y,button.side_a,button.side_b)
     pygame.draw.rect(screen,"black" , button)
     screen.blit(text, textrect)
-    if textrect.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
-        print(giga)
+    rect= pygame.Rect(button)
+    if rect.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
+        a[0]= not a[0]
+        b[0]= not b[0]
 class cube:
     def __init__(self,x,y,color,heigth,width):
         
@@ -173,26 +175,27 @@ power_increment = 0.05
 increasing_power = True
 
 #----
-pause = True
-menu = True
-menu2 = False
-game = False
-costume = False
-player1color = True
+pause = [True]
+menu = [True]
+menu2 = [False]
+game = [False]
+costume = [False]
+player1color = [True]
 
 while True:
-    if menu:
+    if menu[0]:
+        print(menu[0])
         screen.fill("white")
-        blackbutton(cosmetics_button,font2) #COSMETICS
+        blackbutton(cosmetics_button,font,menu,costume) #COSMETICS
 
         pygame.draw.rect(screen, "black", multiplayer_button) #GAME
         screen.blit(text2, textrect2)
-        screen.blit(text1, textrect1)
+    
         screen.blit(text, textrect)
         if multiplayer_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
-            menu = False
-            menu2 = True
-    if menu2:
+            menu[0] = False
+            menu2[0] = True
+    if menu2[0]:
         screen.fill("white")
         pygame.draw.rect(screen, "black", players1_button)
         if players1_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
@@ -220,7 +223,7 @@ while True:
         if players4_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
             menu2 = False
             game = True
-    if costume:
+    if costume[0]:
         screen.fill("white")
         pygame.draw.rect(screen,"black", getback_button)
         screen.blit(getback, getbackrect)
@@ -228,7 +231,6 @@ while True:
             menu = True
             costume = False
         if player1color:
-            blackbutton(Player1Button,font)
             pygame.draw.rect(screen,"red",pygame.Rect(97,100,10,605))
             pygame.draw.rect(screen,"green",pygame.Rect(197,100,10,605))
             pygame.draw.rect(screen,"blue",pygame.Rect(297,100,10,605))
@@ -268,7 +270,7 @@ while True:
             color_b=(cube3.y-100)/(600/255)
             ball1.color=(color_r,color_g,color_b)
 
-    if game:
+    if game[0]:
         
         if pause: 
             time.sleep(0.5)
