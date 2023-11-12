@@ -56,7 +56,7 @@ def blackbutton(button,font):
     text = font.render(button.text,True,(button.t_color))
     textrect = text.get_rect()
     textrect.center = (button.x+button.side_a/2),(button.y+button.side_b/2)
-    
+        
     button=(button.x,button.y,button.side_a,button.side_b)
     pygame.draw.rect(screen,"black" , button)
     screen.blit(text, textrect)
@@ -158,7 +158,12 @@ textrect5.center = ((resolution_x/2),(resolution_y/2)-160)
 player4 = font.render('4 PLAYER',True,(255,255,255))
 textrect6 = player4.get_rect()
 textrect6.center = ((resolution_x/2),(resolution_y/2)-60)
-
+#----
+Player1Button = button((resolution_x/2)+100,(resolution_y/2)-250,250,40,"Player 1 Color","White")
+Player2Button = button((resolution_x/2)+100,(resolution_y/2)-250,250,40,"Player 2 Color","White")
+Player3Button = button((resolution_x/2)+100,(resolution_y/2)-250,250,40,"Player 3 Color","White")
+Player4Button = button((resolution_x/2)+100,(resolution_y/2)-250,250,40,"Player 4 Color","White")
+#----
 
 fps=140
 clock=pygame.time.Clock()
@@ -226,12 +231,17 @@ while True:
             menu = True
             costume = False
         if player1color:
+            blackbutton(Player1Button,font)
+            pygame.draw.rect(screen,"red",pygame.Rect(97,100,10,605))
+            pygame.draw.rect(screen,"green",pygame.Rect(197,100,10,605))
+            pygame.draw.rect(screen,"blue",pygame.Rect(297,100,10,605))
+
             pygame.draw.rect(screen,cube1.color, pygame.Rect(cube1.x-cube1.width/1.5,cube1.y,cube1.height,cube1.width))
             pygame.draw.rect(screen,cube1.color, pygame.Rect(cube2.x-cube2.width/1.5,cube2.y,cube2.height,cube2.width))
             pygame.draw.rect(screen,cube1.color, pygame.Rect(cube3.x-cube3.width/1.5,cube3.y,cube3.height,cube3.width))
-        
-            pygame.draw.rect(screen,ball1.color, pygame.Rect(500,300,250,250))
     
+            pygame.draw.rect(screen,ball1.color, pygame.Rect(500,300,250,250))
+            
     
     
             if pygame.mouse.get_pressed()[0] and cube1.x-cube1.width/1.5<pygame.mouse.get_pos()[0]<cube1.x+cube1.width:
