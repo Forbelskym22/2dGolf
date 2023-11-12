@@ -60,7 +60,8 @@ def blackbutton(button,font):
     button=(button.x,button.y,button.side_a,button.side_b)
     pygame.draw.rect(screen,"black" , button)
     screen.blit(text, textrect)
-
+    if textrect.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
+        print(giga)
 class cube:
     def __init__(self,x,y,color,heigth,width):
         
@@ -69,7 +70,6 @@ class cube:
         self.color=color
         self.width=width
         self.height=heigth
-
 def movement(ball):
             
     ball_angle = math.atan2(pygame.mouse.get_pos()[1]-ball.y, pygame.mouse.get_pos()[0]-ball.x)
@@ -115,7 +115,8 @@ cube1= cube(100,50,"black",30,20)
 cube2= cube(200,50,"Black",30,20)
 cube3= cube(300,50,"Black",30,20)
 #----
-cosmetics_button = pygame.Rect((resolution_x/3)-180,(resolution_y/2)+40,250,80)
+cosmetics_button = button((resolution_x/3)-180,(resolution_y/2)+40,250,80,"COSMETICS","white")
+
 multiplayer_button = pygame.Rect((resolution_x/3)+200,(resolution_y/2)+40,250,80)
 #---- MENU_2
 players1_button = pygame.Rect((resolution_x/2)-125,(resolution_y/2)+250,250,80)
@@ -139,9 +140,7 @@ getback = font.render('BACK',True,(255,255,255))
 getbackrect = getback.get_rect()
 getbackrect.center = ((resolution_x/2)+275,(resolution_y/2)+332)
 #---
-text1 = font.render('COSMETICS',True,(255,255,255))
-textrect1 = text1.get_rect()
-textrect1.center = ((resolution_x/3)-55,(resolution_y/2)+80)
+
 text2 = font.render('PLAY',True,(255,255,255))
 textrect2 = text2.get_rect()
 textrect2.center = ((resolution_x/3)+325,(resolution_y/2)+80)
@@ -184,10 +183,8 @@ player1color = True
 while True:
     if menu:
         screen.fill("white")
-        pygame.draw.rect(screen, "black", cosmetics_button) #COSMETICS
-        if cosmetics_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
-            menu= False
-            costume = True
+        blackbutton(cosmetics_button,font2) #COSMETICS
+
         pygame.draw.rect(screen, "black", multiplayer_button) #GAME
         screen.blit(text2, textrect2)
         screen.blit(text1, textrect1)
