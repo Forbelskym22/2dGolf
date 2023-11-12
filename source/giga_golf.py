@@ -29,7 +29,7 @@ class hole():
     def draw(self, screen):
         pygame.draw.circle(screen, self.color, (self.x,self.y), self.radius)
 
-ball1 = ball("white",400,400,10)
+ball1 = ball("white",210,200,10)
 ball2 = ball("red",200,200,12)
 basic_hole= hole(410,410,12)      
 
@@ -37,6 +37,12 @@ def collision(ball,hole):
     diagonal=(ball.x-hole.x)**2+(ball.y-hole.y)**2  #diagonal to the power of 2
     if diagonal <= (hole.radius+ball.radius)**2:
         ball.color=(random.randint(1,255),random.randint(1,255),random.randint(1,255))
+
+def ballcollision(ball,radius,x,y):
+    diagonal=(x-ball.x)**2+(y-ball.y)**2  #diagonal to the power of 2
+    if diagonal <= (radius+ball.radius)**2:
+        ball2.color=(random.randint(1,255),random.randint(1,255),random.randint(1,255))
+
 def border_collision(ball):
     if ball.x - ball.radius < 0 or ball.x + ball.radius > resolution_x:
                 ball.velocity = (-ball.velocity[0], ball.velocity[1])
@@ -175,12 +181,12 @@ power_increment = 0.05
 increasing_power = True
 
 #----
-pause = [True]
-menu = [True]
+pause = [False]
+menu = [False]
 menu2 = [False]
-game = [False]
+game = [True]
 costume = [False]
-player1color = [True]
+player1color = [False]
 
 while True:
     if menu[0]:
@@ -271,7 +277,6 @@ while True:
             ball1.color=(color_r,color_g,color_b)
 
     if game[0]:
-        
         if pause: 
             time.sleep(0.5)
             pause = False
@@ -297,8 +302,13 @@ while True:
             #odrážení od hran
             border_collision(ball1)
             movement(ball1)
+            border_collision(ball2)
+            movement(ball2)
+            ballcollision(ball1,ball2.radius,ball2.x,ball2.y)
             collision(ball1,basic_hole)
             ball1.draw(screen)
+            ball2.draw(screen)
+
             basic_hole.draw(screen)
 
     clock.tick(fps)
