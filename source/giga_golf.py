@@ -182,15 +182,15 @@ increasing_power = True
 
 #----
 pause = [False]
-menu = [False]
+menu = [True]
 menu2 = [False]
-game = [True]
+game = [False]
 costume = [False]
 player1color = [False]
 
 while True:
     if menu[0]:
-        print(menu[0])
+        #print(menu[0])
         screen.fill("white")
         blackbutton(cosmetics_button,font,menu,costume) #COSMETICS
 
