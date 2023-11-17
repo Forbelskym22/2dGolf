@@ -123,53 +123,34 @@ cube1= cube(100,50,"black",30,20)
 cube2= cube(200,50,"Black",30,20)
 cube3= cube(300,50,"Black",30,20)
 #----
-cosmetics_button = button((resolution_x/3)-180,(resolution_y/2)+40,250,80,"COSMETICS","white")
-
-multiplayer_button = pygame.Rect((resolution_x/3)+200,(resolution_y/2)+40,250,80)
-#---- MENU_2
+font = pygame.font.SysFont('',40,italic=False,bold=False)
+font2 = pygame.font.SysFont('',100,italic=False,bold=True)
+font3 = pygame.font.SysFont('',70, italic = False, bold = False)
+#----
+cosmetics_button = button((resolution_x/3)-180,(resolution_y/2)+40,250,80,"COSMETICS","White")
+multiplayer_button = button((resolution_x/3)+200,(resolution_y/2)+40,250,40,"MULTIPLAYER","White")
+play_button = button((resolution_x/3)+325,(resolution_y/2)+80,250,40,"PLAY","White")
+#----
 players1_button = pygame.Rect((resolution_x/2)-125,(resolution_y/2)+250,250,80)
 players2_button = pygame.Rect((resolution_x/2)-125,(resolution_y/2)-300,250,80)
 players3_button = pygame.Rect((resolution_x/2)-125,(resolution_y/2)-200,250,80)
 players4_button = pygame.Rect((resolution_x/2)-125,(resolution_y/2)-100,250,80)
-getback_button = pygame.Rect((resolution_x/2)+200,(resolution_y/2)+300,150,60)
-#---- 
-font = pygame.font.SysFont('',40,italic=False,bold=False)
-font2 = pygame.font.SysFont('',100,italic=False,bold=True)
-font3 = pygame.font.SysFont('',70, italic = False, bold = False)
-#---
-text = font2.render('GIGAGOLF',True,("Black"))
-textrect = text.get_rect()
-textrect.center = ((resolution_x/2),(resolution_y/2)-200)
-sectext = font3.render('CHOOSE YOUR GAMING MODE',True,("Black"))
-sectextrect = sectext.get_rect()
-sectextrect.center = ((resolution_x/2),(resolution_y/2)+120)
-#---
-getback = font.render('BACK',True,(255,255,255))
-getbackrect = getback.get_rect()
-getbackrect.center = ((resolution_x/2)+275,(resolution_y/2)+332)
-#---
-
-text2 = font.render('PLAY',True,(255,255,255))
-textrect2 = text2.get_rect()
-textrect2.center = ((resolution_x/3)+325,(resolution_y/2)+80)
-#---
-player1 = font.render('1 PLAYER',True,(255,255,255))
-textrect3 = player1.get_rect()
-textrect3.center = ((resolution_x/2),(resolution_y/2)+290)
-player2 = font.render('2 PLAYER',True,(255,255,255))
-textrect4 = player2.get_rect()
-textrect4.center = ((resolution_x/2),(resolution_y/2)-260)
-player3 = font.render('3 PLAYER',True,(255,255,255))
-textrect5 = player3.get_rect()
-textrect5.center = ((resolution_x/2),(resolution_y/2)-160)
-player4 = font.render('4 PLAYER',True,(255,255,255))
-textrect6 = player4.get_rect()
-textrect6.center = ((resolution_x/2),(resolution_y/2)-60)
+getback_button = pygame.Rect((resolution_x/2)+200,(resolution_y/2)+300,150,60) 
 #----
 Player1Button = button((resolution_x/2)+100,(resolution_y/2)-250,250,40,"Player 1 Color","White")
 Player2Button = button((resolution_x/2)+100,(resolution_y/2)-250,250,40,"Player 2 Color","White")
 Player3Button = button((resolution_x/2)+100,(resolution_y/2)-250,250,40,"Player 3 Color","White")
 Player4Button = button((resolution_x/2)+100,(resolution_y/2)-250,250,40,"Player 4 Color","White")
+#----
+capital1 = button((resolution_x/2),(resolution_y/2)-200,250,40,"GIGAGOLF","Black")
+capital2 = button((resolution_x/2),(resolution_y/2)+120,250,40,"CHOOSE YOUR GAMING MODE","Black")
+#----
+back = button((resolution_x/2)+275,(resolution_y/2)+332,250,40,"BACK","White")
+#----
+player1 = button((resolution_x/2),(resolution_y/2)+290,250,40,"1 PLAYER","White")
+player2 = button((resolution_x/2),(resolution_y/2)-260,250,40,"2 PLAYER","White")
+player3 = button((resolution_x/2),(resolution_y/2)-160,250,40,"3 PLAYER","White")
+player4 = button((resolution_x/2),(resolution_y/2)-60,250,40,"4 PLAYER","White")
 #----
 
 fps=140
