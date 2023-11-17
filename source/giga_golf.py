@@ -64,12 +64,23 @@ def blackbutton(button,font,a,b):
     textrect.center = (button.x+button.side_a/2),(button.y+button.side_b/2)
         
     button=(button.x,button.y,button.side_a,button.side_b)
-    pygame.draw.rect(screen,"black" , button)
+    pygame.draw.rect(screen,"black",button)
     screen.blit(text, textrect)
     rect= pygame.Rect(button)
     if rect.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
         a[0]= not a[0]
         b[0]= not b[0]
+
+def whitebutton(button,font):
+    text = font.render(button.text,True,(button.t_color))
+    textrect = text.get_rect()
+    textrect.center = (button.x),(button.y)
+        
+    button=(button.x,button.y,button.side_a,button.side_b)
+    pygame.draw.rect(screen,"white",button)
+    screen.blit(text, textrect)
+    rect= pygame.Rect(button)
+    
 class cube:
     def __init__(self,x,y,color,heigth,width):
         
@@ -128,14 +139,8 @@ font2 = pygame.font.SysFont('',100,italic=False,bold=True)
 font3 = pygame.font.SysFont('',70, italic = False, bold = False)
 #----
 cosmetics_button = button((resolution_x/3)-180,(resolution_y/2)+40,250,80,"COSMETICS","White")
-multiplayer_button = button((resolution_x/3)+200,(resolution_y/2)+40,250,40,"MULTIPLAYER","White")
-play_button = button((resolution_x/3)+325,(resolution_y/2)+80,250,40,"PLAY","White")
-#----
-players1_button = pygame.Rect((resolution_x/2)-125,(resolution_y/2)+250,250,80)
-players2_button = pygame.Rect((resolution_x/2)-125,(resolution_y/2)-300,250,80)
-players3_button = pygame.Rect((resolution_x/2)-125,(resolution_y/2)-200,250,80)
-players4_button = pygame.Rect((resolution_x/2)-125,(resolution_y/2)-100,250,80)
-getback_button = pygame.Rect((resolution_x/2)+200,(resolution_y/2)+300,150,60) 
+play_button = button((resolution_x/3)+200,(resolution_y/2)+40,250,80,"PLAY","White")
+multiplayer_button = button((resolution_x/3)+325,(resolution_y/2)+80,250,40,"MULTIPLAYER","White") 
 #----
 Player1Button = button((resolution_x/2)+100,(resolution_y/2)-250,250,40,"Player 1 Color","White")
 Player2Button = button((resolution_x/2)+100,(resolution_y/2)-250,250,40,"Player 2 Color","White")
@@ -145,12 +150,12 @@ Player4Button = button((resolution_x/2)+100,(resolution_y/2)-250,250,40,"Player 
 capital1 = button((resolution_x/2),(resolution_y/2)-200,250,40,"GIGAGOLF","Black")
 capital2 = button((resolution_x/2),(resolution_y/2)+120,250,40,"CHOOSE YOUR GAMING MODE","Black")
 #----
-back = button((resolution_x/2)+275,(resolution_y/2)+332,250,40,"BACK","White")
+back = button((resolution_x/2)+200,(resolution_y/2)+332,150,40,"BACK","White")
 #----
-player1 = button((resolution_x/2),(resolution_y/2)+290,250,40,"1 PLAYER","White")
-player2 = button((resolution_x/2),(resolution_y/2)-260,250,40,"2 PLAYER","White")
-player3 = button((resolution_x/2),(resolution_y/2)-160,250,40,"3 PLAYER","White")
-player4 = button((resolution_x/2),(resolution_y/2)-60,250,40,"4 PLAYER","White")
+player1 = button((resolution_x/2)-130,(resolution_y/2)+290,250,80,"1 PLAYER","White")
+player2 = button((resolution_x/2)-130,(resolution_y/2)-260,250,80,"2 PLAYER","White")
+player3 = button((resolution_x/2)-130,(resolution_y/2)-160,250,80,"3 PLAYER","White")
+player4 = button((resolution_x/2)-130,(resolution_y/2)-60,250,80,"4 PLAYER","White")
 #----
 
 fps=140
@@ -173,50 +178,24 @@ while True:
     if menu[0]:
         #print(menu[0])
         screen.fill("white")
-        blackbutton(cosmetics_button,font,menu,costume) #COSMETICS
-
-        pygame.draw.rect(screen, "black", multiplayer_button) #GAME
-        screen.blit(text2, textrect2)
-    
-        screen.blit(text, textrect)
-        if multiplayer_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
-            menu[0] = False
-            menu2[0] = True
+        blackbutton(cosmetics_button,font,menu,costume)
+        blackbutton(play_button,font,menu,menu2)
+        whitebutton(capital1,font2)
     if menu2[0]:
         screen.fill("white")
-        pygame.draw.rect(screen, "black", players1_button)
-        if players1_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
-            menu2 = False
-            game = True
-        pygame.draw.rect(screen, "black", players2_button)
-        if players2_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
-            menu2 = False
-            game = True
-        pygame.draw.rect(screen, "black", players3_button)
-        if players3_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
-            menu2 = False
-            game = True
-        pygame.draw.rect(screen,"black", getback_button)
-        if getback_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
-            menu = True
-            menu2 = False
-        pygame.draw.rect(screen, "black", players4_button)
-        screen.blit(player1, textrect3)
-        screen.blit(player2, textrect4)
-        screen.blit(player3, textrect5)
-        screen.blit(player4, textrect6)
-        screen.blit(sectext,sectextrect)
-        screen.blit(getback, getbackrect)
-        if players4_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
-            menu2 = False
-            game = True
+        blackbutton(player1, font, menu2,game)
+        blackbutton(player2,font,menu2,game)
+        blackbutton(player3,font,menu2,game)
+        blackbutton(player4,font,menu2,game)
+        blackbutton(back,font,menu2,menu)
+        whitebutton(capital2,font3)
     if costume[0]:
         screen.fill("white")
-        pygame.draw.rect(screen,"black", getback_button)
-        screen.blit(getback, getbackrect)
-        if getback_button.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
-            menu = True
-            costume = False
+        blackbutton(back,font,costume,menu)
+        blackbutton(Player1Button,font,costume,costume)
+        #blackbutton(Player2Button,font,costume,costume)
+        #blackbutton(Player3Button,font,costume,costume)
+        #blackbutton(Player4Button,font,costume,costume)
         if player1color:
             pygame.draw.rect(screen,"red",pygame.Rect(97,100,10,605))
             pygame.draw.rect(screen,"green",pygame.Rect(197,100,10,605))
