@@ -29,9 +29,51 @@ class hole():
     def draw(self, screen):
         pygame.draw.circle(screen, self.color, (self.x,self.y), self.radius)
 
-ball1 = ball("white",210,200,10)
+ball1 = ball("white",250,200,10)
 ball2 = ball("red",200,200,12)
 basic_hole= hole(410,410,12)      
+
+def shot(ball):
+    ball_angle = math.atan2(pygame.mouse.get_pos()[1]-ball.y, pygame.mouse.get_pos()[0]-ball.x)
+            
+
+        
+    if ball.moving == False:
+        shot_x = current_power*math.cos(ball_angle)
+        shot_y = current_power*math.sin(ball_angle)
+    if not ball.moving:
+        strana_x=ball.diameter_cur*math.cos(ball_angle)
+        strana_y=ball.diameter_cur*math.sin(ball_angle)
+        pygame.draw.line(screen,"black",(ball.x,ball.y),[ball.x+strana_x,ball.y+strana_y],5)
+        pygame.draw.line(screen,"red",(ball.x,ball.y),[ball.x+shot_x*max_power,ball.y+shot_y*max_power],5)
+            
+
+            
+
+    if not ball.moving and pygame.mouse.get_pressed()[0]:
+        ball.velocity = (shot_x, shot_y)
+        ball.moving = True
+        ball.shots +=1
+
+def movement(ball):
+             
+            
+       
+    if ball.moving:
+        ball.velocity= (ball.velocity[0]*ball.friction,ball.velocity[1]*ball.friction)
+        ball.x += ball.velocity[0]
+        ball.y += ball.velocity[1]
+
+
+        if abs(ball.velocity[0])<0.1 and abs(ball.velocity[1])<0.1 and ball.moving :
+            ball.moving = False
+            ball.velocity = (0,0)
+            time.sleep(1)
+            increasing_power=True
+
+
+
+
 
 def collision(ball,hole):
     diagonal=(ball.x-hole.x)**2+(ball.y-hole.y)**2  #diagonal to the power of 2
@@ -41,7 +83,12 @@ def collision(ball,hole):
 def ballcollision(ball,ball1):
     diagonal=(ball1.x-ball.x)**2+(ball1.y-ball.y)**2  #diagonal to the power of 2
     if diagonal <= (ball1.radius+ball.radius)**2:
-        ball2.color=(random.randint(1,255),random.randint(1,255),random.randint(1,255))
+        if ball.moving:
+            ball1.velocity[0]= ball.velocity[0]
+            ball1.velocity[1]= ball.velocity[1]
+            ball1.moving= True
+        else:
+            pass
 
 def border_collision(ball):
     if ball.x - ball.radius < 0 or ball.x + ball.radius > resolution_x:
@@ -89,44 +136,7 @@ class cube:
         self.color=color
         self.width=width
         self.height=heigth
-def movement(ball):
-            
-    ball_angle = math.atan2(pygame.mouse.get_pos()[1]-ball.y, pygame.mouse.get_pos()[0]-ball.x)
-            
 
-        
-    if ball.moving == False:
-        shot_x = current_power*math.cos(ball_angle)
-        shot_y = current_power*math.sin(ball_angle)
-    if not ball.moving:
-        strana_x=ball.diameter_cur*math.cos(ball_angle)
-        strana_y=ball.diameter_cur*math.sin(ball_angle)
-        pygame.draw.line(screen,"black",(ball.x,ball.y),[ball.x+strana_x,ball.y+strana_y],5)
-        pygame.draw.line(screen,"red",(ball.x,ball.y),[ball.x+shot_x*max_power,ball.y+shot_y*max_power],5)
-            
-
-            
-
-    if not ball.moving and pygame.mouse.get_pressed()[0]:
-        ball.velocity = (shot_x, shot_y)
-        ball.moving = True
-        ball.shots +=1
-
-    
-            
-            
-       
-    if ball.moving:
-        ball.velocity= (ball.velocity[0]*ball.friction,ball.velocity[1]*ball.friction)
-        ball.x += ball.velocity[0]
-        ball.y += ball.velocity[1]
-
-
-        if abs(ball.velocity[0])<0.1 and abs(ball.velocity[1])<0.1 and ball.moving :
-            ball.moving = False
-            ball.velocity = (0,0)
-            time.sleep(1)
-            increasing_power=True
     
         
 #---- CUBE
@@ -262,9 +272,17 @@ while True:
             #odrážení od hran
             border_collision(ball1)
             movement(ball1)
-            border_collision(ball2)
             movement(ball2)
-            ballcollision(ball1,ball2)
+            shot(ball1)
+            shot(ball2)
+
+            border_collision(ball2)
+            
+            diagonal=(ball2.x-ball1.x)**2+(ball2.y-ball1.y)**2  #diagonal to the power of 2
+            if diagonal <= (ball2.radius+ball1.radius)**2:
+                if ball1.moving:
+                    ball2.velocity= (ball1.velocity[0],ball1.velocity[1])
+                    ball2.moving= True
             collision(ball1,basic_hole)
             ball1.draw(screen)
             ball2.draw(screen)
