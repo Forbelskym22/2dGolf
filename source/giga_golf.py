@@ -30,7 +30,7 @@ class hole():
         pygame.draw.circle(screen, self.color, (self.x,self.y), self.radius)
 
 ball1 = ball("white",250,200,10)
-ball2 = ball("red",200,200,12)
+ball2 = ball("red",200,200,10)
 basic_hole= hole(410,410,12)      
 
 def shot(ball):
@@ -68,7 +68,7 @@ def movement(ball):
         if abs(ball.velocity[0])<0.1 and abs(ball.velocity[1])<0.1 and ball.moving :
             ball.moving = False
             ball.velocity = (0,0)
-            time.sleep(1)
+            
             increasing_power=True
 
 
@@ -94,7 +94,7 @@ def border_collision(ball):
     if ball.x - ball.radius < 0 or ball.x + ball.radius > resolution_x:
                 ball.velocity = (-ball.velocity[0], ball.velocity[1])
 
-    if ball.y - ball.radius < 0 or ball.y + ball1.radius > resolution_y:
+    if ball.y - ball.radius < 0 or ball.y + ball.radius > resolution_y:
                 ball.velocity = (ball.velocity[0], -ball.velocity[1])
 class button:
     def __init__(self,x,y,side_a,side_b,text,t_color):
@@ -274,15 +274,24 @@ while True:
             movement(ball1)
             movement(ball2)
             shot(ball1)
-            shot(ball2)
+            
 
             border_collision(ball2)
             
             diagonal=(ball2.x-ball1.x)**2+(ball2.y-ball1.y)**2  #diagonal to the power of 2
             if diagonal <= (ball2.radius+ball1.radius)**2:
                 if ball1.moving:
+                    
                     ball2.velocity= (ball1.velocity[0],ball1.velocity[1])
+                    ball1.velocity= (0,0)
                     ball2.moving= True
+                    ball1.moving= True
+                else:
+                    ball1.velocity= (ball2.velocity[0],ball2.velocity[1])
+                    ball2.velocity= (0,0)
+                    ball1.moving= True
+                    ball2.moving= True
+
             collision(ball1,basic_hole)
             ball1.draw(screen)
             ball2.draw(screen)
