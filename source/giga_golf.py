@@ -92,10 +92,19 @@ def ballcollision(ball,ball1):
 
 def border_collision(ball):
     if ball.x - ball.radius < 0 or ball.x + ball.radius > resolution_x:
-                ball.velocity = (-ball.velocity[0], ball.velocity[1])
+        ball.velocity = (-ball.velocity[0], ball.velocity[1])
+        if ball.x < 0+ ball.radius:
+             ball.x= 0+ball.radius
+        elif resolution_x-ball.radius< ball.x:
+            ball.x= resolution_x-ball.radius        
+
 
     if ball.y - ball.radius < 0 or ball.y + ball.radius > resolution_y:
-                ball.velocity = (ball.velocity[0], -ball.velocity[1])
+        ball.velocity = (ball.velocity[0], -ball.velocity[1])
+        if ball.y < 0:
+             ball.y= 0+ball.radius
+        elif resolution_y< ball.y:
+            ball.y= resolution_y-ball.radius
 class button:
     def __init__(self,x,y,side_a,side_b,text,t_color):
         self.x=x
@@ -168,7 +177,7 @@ player3 = button((resolution_x/2)-130,(resolution_y/2)-160,250,80,"3 PLAYER","Wh
 player4 = button((resolution_x/2)-130,(resolution_y/2)-60,250,80,"4 PLAYER","White")
 #----
 
-fps=140
+fps=60
 clock=pygame.time.Clock()
 min_power = 1
 max_power = 10
