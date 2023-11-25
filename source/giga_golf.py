@@ -31,6 +31,8 @@ class hole():
 
 ball1 = ball("white",210,200,10)
 ball2 = ball("red",200,200,12)
+ball3 = ball("red",200,200,12)
+ball4 = ball("red",200,200,12)
 basic_hole= hole(410,410,12)      
 
 def collision(ball,hole):
@@ -70,6 +72,7 @@ def blackbutton(button,font,a,b):
     if rect.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
         a[0]= not a[0]
         b[0]= not b[0]
+        time.sleep(0.1)
 
 def whitebutton(button,font):
     text = font.render(button.text,True,(button.t_color))
@@ -143,7 +146,7 @@ play_button = button((resolution_x/3)+200,(resolution_y/2)+40,250,80,"PLAY","Whi
 multiplayer_button = button((resolution_x/3)+325,(resolution_y/2)+80,250,40,"MULTIPLAYER","White") 
 #----
 Player1Button = button((resolution_x/2)+100,(resolution_y/2)-250,250,40,"Player 1 Color","White")
-Player2Button = button((resolution_x/2)+100,(resolution_y/2)-250,250,40,"Player 2 Color","White")
+Player2Button = button((resolution_x/2)+100,(resolution_y/2)-290,250,40,"Player 2 Color","White")
 Player3Button = button((resolution_x/2)+100,(resolution_y/2)-250,250,40,"Player 3 Color","White")
 Player4Button = button((resolution_x/2)+100,(resolution_y/2)-250,250,40,"Player 4 Color","White")
 #----
@@ -173,12 +176,15 @@ menu2 = [False]
 game = [False]
 costume = [False]
 player1color = [False]
+player2color = [False]
+player3color = [False]
+player4color = [False]
 
 while True:
     if menu[0]:
         #print(menu[0])
         screen.fill("white")
-        blackbutton(cosmetics_button,font,menu,costume)
+        blackbutton(cosmetics_button,font,menu,player1color)
         blackbutton(play_button,font,menu,menu2)
         whitebutton(capital1,font2)
     if menu2[0]:
@@ -189,52 +195,92 @@ while True:
         blackbutton(player4,font,menu2,game)
         blackbutton(back,font,menu2,menu)
         whitebutton(capital2,font3)
-    if costume[0]:
-        screen.fill("white")
-        blackbutton(back,font,costume,menu)
-        blackbutton(Player1Button,font,costume,costume)
-        #blackbutton(Player2Button,font,costume,costume)
-        #blackbutton(Player3Button,font,costume,costume)
-        #blackbutton(Player4Button,font,costume,costume)
-        if player1color:
-            pygame.draw.rect(screen,"red",pygame.Rect(97,100,10,605))
-            pygame.draw.rect(screen,"green",pygame.Rect(197,100,10,605))
-            pygame.draw.rect(screen,"blue",pygame.Rect(297,100,10,605))
+    
 
-            pygame.draw.rect(screen,cube1.color, pygame.Rect(cube1.x-cube1.width/1.5,cube1.y,cube1.height,cube1.width))
-            pygame.draw.rect(screen,cube1.color, pygame.Rect(cube2.x-cube2.width/1.5,cube2.y,cube2.height,cube2.width))
-            pygame.draw.rect(screen,cube1.color, pygame.Rect(cube3.x-cube3.width/1.5,cube3.y,cube3.height,cube3.width))
+    if player1color[0]:
+        screen.fill("white")
+        blackbutton(back,font,player1color,menu)
+        blackbutton(Player1Button,font,player1color,player2color)
+        pygame.draw.rect(screen,"red",pygame.Rect(97,100,10,605))
+        pygame.draw.rect(screen,"green",pygame.Rect(197,100,10,605))
+        pygame.draw.rect(screen,"blue",pygame.Rect(297,100,10,605))
+
+        pygame.draw.rect(screen,cube1.color, pygame.Rect(cube1.x-cube1.width/1.5,cube1.y,cube1.height,cube1.width))
+        pygame.draw.rect(screen,cube1.color, pygame.Rect(cube2.x-cube2.width/1.5,cube2.y,cube2.height,cube2.width))
+        pygame.draw.rect(screen,cube1.color, pygame.Rect(cube3.x-cube3.width/1.5,cube3.y,cube3.height,cube3.width))
     
-            pygame.draw.rect(screen,ball1.color, pygame.Rect(500,300,250,250))
+        pygame.draw.rect(screen,ball1.color, pygame.Rect(500,300,250,250))
+    
+        if pygame.mouse.get_pressed()[0] and cube1.x-cube1.width/1.5<pygame.mouse.get_pos()[0]<cube1.x+cube1.width:
+            cube1.y= pygame.mouse.get_pos()[1]
+        if cube1.y>700-cube1.height/2:
+            cube1.y=700-cube1.height/2
+        if cube1.y<100:
+            cube1.y=100
             
-    
-    
-            if pygame.mouse.get_pressed()[0] and cube1.x-cube1.width/1.5<pygame.mouse.get_pos()[0]<cube1.x+cube1.width:
-                cube1.y= pygame.mouse.get_pos()[1]
-            if cube1.y>700-cube1.height/2:
-                cube1.y=700-cube1.height/2
-            if cube1.y<100:
-                cube1.y=100
-            
-            if pygame.mouse.get_pressed()[0] and cube2.x-cube2.width/1.5<pygame.mouse.get_pos()[0]<cube2.x+cube2.width:
-                cube2.y= pygame.mouse.get_pos()[1]
-            if cube2.y>700-cube2.height/2:
-                cube2.y=700-cube1.height/2
-            if cube2.y<100:
-                cube2.y=100
+        if pygame.mouse.get_pressed()[0] and cube2.x-cube2.width/1.5<pygame.mouse.get_pos()[0]<cube2.x+cube2.width:
+            cube2.y= pygame.mouse.get_pos()[1]
+        if cube2.y>700-cube2.height/2:
+            cube2.y=700-cube1.height/2
+        if cube2.y<100:
+            cube2.y=100
         
-            if pygame.mouse.get_pressed()[0] and cube3.x-cube3.width/1.5<pygame.mouse.get_pos()[0]<cube3.x+cube3.width:
+        if pygame.mouse.get_pressed()[0] and cube3.x-cube3.width/1.5<pygame.mouse.get_pos()[0]<cube3.x+cube3.width:
                 cube3.y= pygame.mouse.get_pos()[1]
-            if cube3.y>700-cube3.height/2:
+        if cube3.y>700-cube3.height/2:
                 cube3.y=700-cube3.height/2
-            if cube3.y<100:
+        if cube3.y<100:
                 cube3.y=100
         
         
-            color_r=(cube1.y-100)/(600/255)
-            color_g=(cube2.y-100)/(600/255)
-            color_b=(cube3.y-100)/(600/255)
-            ball1.color=(color_r,color_g,color_b)
+        color_r=(cube1.y-100)/(600/255)
+        color_g=(cube2.y-100)/(600/255)
+        color_b=(cube3.y-100)/(600/255)
+        ball1.color=(color_r,color_g,color_b)
+
+
+    if player2color[0]:
+        screen.fill("white")
+        blackbutton(back,font,player2color,menu)
+        blackbutton(Player2Button,font,player2color,player1color)
+        pygame.draw.rect(screen,"red",pygame.Rect(97,100,10,605))
+        pygame.draw.rect(screen,"green",pygame.Rect(197,100,10,605))
+        pygame.draw.rect(screen,"blue",pygame.Rect(297,100,10,605))
+
+        pygame.draw.rect(screen,cube1.color, pygame.Rect(cube1.x-cube1.width/1.5,cube1.y,cube1.height,cube1.width))
+        pygame.draw.rect(screen,cube1.color, pygame.Rect(cube2.x-cube2.width/1.5,cube2.y,cube2.height,cube2.width))
+        pygame.draw.rect(screen,cube1.color, pygame.Rect(cube3.x-cube3.width/1.5,cube3.y,cube3.height,cube3.width))
+    
+        pygame.draw.rect(screen,ball1.color, pygame.Rect(500,300,250,250))
+    
+        if pygame.mouse.get_pressed()[0] and cube1.x-cube1.width/1.5<pygame.mouse.get_pos()[0]<cube1.x+cube1.width:
+            cube1.y= pygame.mouse.get_pos()[1]
+        if cube1.y>700-cube1.height/2:
+            cube1.y=700-cube1.height/2
+        if cube1.y<100:
+            cube1.y=100
+            
+        if pygame.mouse.get_pressed()[0] and cube2.x-cube2.width/1.5<pygame.mouse.get_pos()[0]<cube2.x+cube2.width:
+            cube2.y= pygame.mouse.get_pos()[1]
+        if cube2.y>700-cube2.height/2:
+            cube2.y=700-cube1.height/2
+        if cube2.y<100:
+            cube2.y=100
+        
+        if pygame.mouse.get_pressed()[0] and cube3.x-cube3.width/1.5<pygame.mouse.get_pos()[0]<cube3.x+cube3.width:
+            cube3.y= pygame.mouse.get_pos()[1]
+        if cube3.y>700-cube3.height/2:
+            cube3.y=700-cube3.height/2
+        if cube3.y<100:
+            cube3.y=100
+        
+        
+        color_r=(cube1.y-100)/(600/255)
+        color_g=(cube2.y-100)/(600/255)
+        color_b=(cube3.y-100)/(600/255)
+        ball2.color=(color_r,color_g,color_b)
+        
+        
 
     if game[0]:
         if pause: 
