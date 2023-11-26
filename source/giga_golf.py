@@ -60,13 +60,11 @@ def shot(ball):
         ball.velocity_y= shot_y
         ball.moving = True
         ball.shots +=1
-def update(ball):
-    ball.x+=ball.velocity_x
-    ball.y+=ball.velocity_y
+
 
 def movement(ball):
-             
-            
+    if ball.velocity_x>0.1 or ball.velocity_y > 0.1:       
+        ball.moving=True
        
     if ball.moving:
         ball.velocity_x= ball.velocity_x*ball.friction 
@@ -464,7 +462,7 @@ while True:
             movement(ball2)
             shot(ball1)
             ballcollision(ball1,ball2)
-            update(ball2)
+            movement(ball2)
             border_collision(ball2)
             
 
