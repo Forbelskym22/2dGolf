@@ -12,7 +12,8 @@ class ball():
         self.x= x
         self.y= y
         self.friction = 0.99
-        self.velocity = (0,0)
+        self.velocity_x = 0
+        self.velocity_y = 0
         self.moving = False
         self.shots = 0
         self.diameter_cur=100
@@ -54,24 +55,30 @@ def shot(ball):
             
 
     if not ball.moving and pygame.mouse.get_pressed()[0]:
-        ball.velocity = (shot_x, shot_y)
+        
+        ball.velocity_x = shot_x
+        ball.velocity_y= shot_y
         ball.moving = True
         ball.shots +=1
+def update(ball):
+    ball.x+=ball.velocity_x
+    ball.y+=ball.velocity_y
 
 def movement(ball):
              
             
        
     if ball.moving:
-        ball.velocity= (ball.velocity[0]*ball.friction,ball.velocity[1]*ball.friction)
-        ball.x += ball.velocity[0]
-        ball.y += ball.velocity[1]
+        ball.velocity_x= ball.velocity_x*ball.friction 
+        ball.velocity_y= ball.velocity_y*ball.friction
+        ball.x += ball.velocity_x
+        ball.y += ball.velocity_y
 
 
-        if abs(ball.velocity[0])<0.1 and abs(ball.velocity[1])<0.1 and ball.moving :
+        if abs(ball.velocity_x)<0.1 and abs(ball.velocity_y)<0.1 and ball.moving :
             ball.moving = False
-            ball.velocity = (0,0)
-            
+            ball.velocity_x=0
+            ball.velocity_y=0
             increasing_power=True
 
 
@@ -84,32 +91,32 @@ def collision(ball,hole):
         ball.color=(random.randint(1,255),random.randint(1,255),random.randint(1,255))
 
 def ballcollision(ball,ball1):
-    diagonal=math.sqrt((ball.x - ball1.x)**2 + (ball.y - ball1.y)**2) #diagonal to the power of 2
-    if diagonal <= (ball1.radius+ball.radius)**2:
-        if ball.moving:
-            angle = math.atan2(ball1.y - ball.y, ball1.x - ball.x)
+    diagonal=math.sqrt((ball.x - ball1.x)**2 + (ball.y - ball1.y)**2) 
+    if diagonal <= (ball.radius+ball1.radius):
 
+        angle = math.atan2(ball1.y - ball.y, ball1.x - ball.x)
 
-            r_vex = ball1.x - ball.x
-            r_vey = ball1.y - ball.y
-            product = r_vex * math.cos(angle) + r_vey * math.sin(angle)
+    
+        r_vex = ball1.velocity_x - ball.velocity_x
+        r_vey = ball1.velocity_y - ball.velocity_y
+        product = (r_vex * math.cos(angle)) + (r_vey * math.sin(angle))
+        print(product)
 
-            ball.x += product * math.cos(angle)
-            ball.y += product * math.sin(angle)
-            ball1.x -= product * math.cos(angle)
-            ball1.y -= product * math.sin(angle)
+        ball.velocity_x += product * math.cos(angle)
+        ball.velocity_y += product * math.sin(angle)
+        ball1.velocity_x -= product * math.cos(angle)
+        ball1.velocity_y -= product * math.sin(angle)
+        print(ball.velocity_x)
+        overlap = ball.radius + ball1.radius - diagonal
+        ball.x -= overlap * math.cos(angle) * 0.5
+        ball.y -= overlap * math.sin(angle) * 0.5
+        ball1.x += overlap * math.cos(angle) * 0.5
+        ball1.y += overlap * math.sin(angle) * 0.5
 
-            #zabránění překrývání 
-            overlap = ball.radius + ball1.radius - diagonal
-            ball.x -= overlap * math.cos(angle) * 1/2
-            ball.y -= overlap * math.sin(angle) * 1/2
-            ball1.x += overlap * math.cos(angle) * 1/2
-            ball1.y += overlap * math.sin(angle) * 1/2
-        
 
 def border_collision(ball):
     if ball.x - ball.radius < 0 or ball.x + ball.radius > resolution_x:
-        ball.velocity = (-ball.velocity[0], ball.velocity[1])
+        ball.velocity_x= -ball.velocity_x
         if ball.x < 0+ ball.radius:
              ball.x= 0+ball.radius
         elif resolution_x-ball.radius< ball.x:
@@ -117,7 +124,7 @@ def border_collision(ball):
 
 
     if ball.y - ball.radius < 0 or ball.y + ball.radius > resolution_y:
-        ball.velocity = (ball.velocity[0], -ball.velocity[1])
+        ball.velocity_y =  -ball.velocity_y
         if ball.y < 0:
              ball.y= 0+ball.radius
         elif resolution_y< ball.y:
@@ -457,7 +464,7 @@ while True:
             movement(ball2)
             shot(ball1)
             ballcollision(ball1,ball2)
-
+            update(ball2)
             border_collision(ball2)
             
 
