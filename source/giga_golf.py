@@ -6,7 +6,7 @@ resolution= resolution_x,resolution_y = 800, 800
 screen = pygame.display.set_mode(resolution)
 
 class ball():
-    def __init__(self, color,x,y, radius):
+    def __init__(self, color,x,y, radius,mass):
         self.radius = radius
         self.color = color
         self.x= x
@@ -16,6 +16,7 @@ class ball():
         self.moving = False
         self.shots = 0
         self.diameter_cur=100
+        self.mass= mass
 
     def draw(self, screen):
         pygame.draw.circle(screen, self.color, (self.x,self.y), self.radius)
@@ -29,10 +30,10 @@ class hole():
     def draw(self, screen):
         pygame.draw.circle(screen, self.color, (self.x,self.y), self.radius)
 
-ball1 = ball("white",210,200,10)
-ball2 = ball("red",200,200,12)
-ball3 = ball("black",200,200,12)
-ball4 = ball("orange",200,200,12)
+ball1 = ball("white",240,200,10,10)
+ball2 = ball("red",200,200,12,1)
+ball3 = ball("black",200,200,12,1)
+ball4 = ball("orange",200,200,12,1)
 basic_hole= hole(410,410,12)      
 
 def shot(ball):
@@ -83,14 +84,28 @@ def collision(ball,hole):
         ball.color=(random.randint(1,255),random.randint(1,255),random.randint(1,255))
 
 def ballcollision(ball,ball1):
-    diagonal=(ball1.x-ball.x)**2+(ball1.y-ball.y)**2  #diagonal to the power of 2
+    diagonal=math.sqrt((ball.x - ball1.x)**2 + (ball.y - ball1.y)**2) #diagonal to the power of 2
     if diagonal <= (ball1.radius+ball.radius)**2:
         if ball.moving:
-            ball1.velocity[0]= ball.velocity[0]
-            ball1.velocity[1]= ball.velocity[1]
-            ball1.moving= True
-        else:
-            pass
+            angle = math.atan2(ball1.y - ball.y, ball1.x - ball.x)
+
+
+            r_vex = ball1.x - ball.x
+            r_vey = ball1.y - ball.y
+            product = r_vex * math.cos(angle) + r_vey * math.sin(angle)
+
+            ball.x += product * math.cos(angle)
+            ball.y += product * math.sin(angle)
+            ball1.x -= product * math.cos(angle)
+            ball1.y -= product * math.sin(angle)
+
+            #zabránění překrývání 
+            overlap = ball.radius + ball1.radius - diagonal
+            ball.x -= overlap * math.cos(angle) * 1/2
+            ball.y -= overlap * math.sin(angle) * 1/2
+            ball1.x += overlap * math.cos(angle) * 1/2
+            ball1.y += overlap * math.sin(angle) * 1/2
+        
 
 def border_collision(ball):
     if ball.x - ball.radius < 0 or ball.x + ball.radius > resolution_x:
@@ -441,23 +456,10 @@ while True:
             movement(ball1)
             movement(ball2)
             shot(ball1)
-            
+            ballcollision(ball1,ball2)
 
             border_collision(ball2)
             
-            diagonal=(ball2.x-ball1.x)**2+(ball2.y-ball1.y)**2  #diagonal to the power of 2
-            if diagonal <= (ball2.radius+ball1.radius)**2:
-                if ball1.moving:
-                    
-                    ball2.velocity= (ball1.velocity[0],ball1.velocity[1])
-                    ball1.velocity= (0,0)
-                    ball2.moving= True
-                    ball1.moving= True
-                else:
-                    ball1.velocity= (ball2.velocity[0],ball2.velocity[1])
-                    ball2.velocity= (0,0)
-                    ball1.moving= True
-                    ball2.moving= True
 
             collision(ball1,basic_hole)
             ball1.draw(screen)
