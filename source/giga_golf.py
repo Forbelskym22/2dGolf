@@ -186,13 +186,20 @@ class cube:
         self.width=width
         self.height=heigth
 
+
 level_map= [
-"XOOOOOX",
-"XOOOOOX",
-"XOOOOOX",
-"XOOOOOX",
-"XOOOOOX",
-"XOOOOOX",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
 ]
 tile_size=64
 resolution= resolution_x,resolution_y =  800,len(level_map)*tile_size
@@ -210,13 +217,26 @@ class Tile(pygame.sprite.Sprite):
         self.image.fill("red")
         self.rect= self.image.get_rect(topleft=pos)
 
-test_tile= pygame.sprite.Group(Tile((100,100),100))
-tiles= pygame.sprite.Group()
+class Level:
+    def __init__(self,level_data,surface):
+        self.surface=surface
+        self.setup_level(level_data)
+    def setup_level(self,layout):
+        self.tiles=pygame.sprite.Group()
+        for row_indx,row in enumerate(layout):
+            for col_indx,coll in enumerate(row):
+                if coll=="X":
+                    x=col_indx*tile_size
+                    y=row_indx*tile_size
+                    tile=Tile((x,y), tile_size)
+                    self.tiles.add(tile)
+    def run(self):
+        self.tiles.draw(self.surface)
 
-tiles.add(test_tile)
+#---- LEVELS
 
-    
-        
+level1= Level(level_map,screen)
+
 #---- CUBE
 cube1= cube(100,50,"black",30,20)
 cube2= cube(200,50,"Black",30,20)
@@ -284,7 +304,7 @@ increasing_power = True
 
 #----
 pause = [False]
-menu = [False]
+menu = [True]
 menu2 = [False]
 game = [False]
 tabulka1 = [False]
@@ -299,7 +319,6 @@ player4color = [False]
 
 
 while True:
-    tiles.draw(screen)
     if menu[0]:
         #print(menu[0])
         screen.fill("white")
@@ -516,6 +535,10 @@ while True:
                     increasing_power = True
             screen.fill("chartreuse3")
             
+            level1.run()
+            
+            
+            
             #odrážení od hran
             border_collision(ball1)
             movement(ball1)
@@ -529,6 +552,7 @@ while True:
             collision(ball1,basic_hole)
             ball1.draw(screen)
             ball2.draw(screen)
+
 
             basic_hole.draw(screen)
         
