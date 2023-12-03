@@ -257,10 +257,10 @@ increasing_power = True
 
 #----
 pause = [False]
-menu = [False]
+menu = [True]
 menu2 = [False]
 game = [False]
-tabulka1 = [True]
+tabulka1 = [False]
 tabulka2 = [False]
 tabulka3 = [False]
 tabulka4 = [False]
@@ -514,6 +514,51 @@ while True:
         greybutton(lineX3,font)
         greybutton(lineX4,font)
         whitebuttonlil(player1table,font)
+        whitebuttonlil(timeinfo,font)
+        whitebuttonlil(bumpinfo,font)
+        whitebuttonlil(wininfo,font)
+        whitebuttonlil(totalinfo,font)
+    
+    if tabulka2[0]:
+        screen.fill("white")
+        whitebutton(capital3,font2)
+        greybutton(lineY1,font)
+        greybutton(lineX1,font)
+        greybutton(lineX2,font)
+        greybutton(lineX3,font)
+        greybutton(lineX4,font)
+        whitebuttonlil(player1table,font)
+        whitebuttonlil(player2table,font)
+        whitebuttonlil(timeinfo,font)
+        whitebuttonlil(bumpinfo,font)
+        whitebuttonlil(wininfo,font)
+        whitebuttonlil(totalinfo,font)
+    
+    if tabulka3[0]:
+        screen.fill("white")
+        whitebutton(capital3,font2)
+        greybutton(lineY1,font)
+        greybutton(lineX1,font)
+        greybutton(lineX2,font)
+        greybutton(lineX3,font)
+        greybutton(lineX4,font)
+        whitebuttonlil(player1table,font)
+        whitebuttonlil(player2table,font)
+        whitebuttonlil(player3table,font)
+        whitebuttonlil(timeinfo,font)
+        whitebuttonlil(bumpinfo,font)
+        whitebuttonlil(wininfo,font)
+        whitebuttonlil(totalinfo,font)
+        
+    if tabulka4[0]:
+        screen.fill("white")
+        whitebutton(capital3,font2)
+        greybutton(lineY1,font)
+        greybutton(lineX1,font)
+        greybutton(lineX2,font)
+        greybutton(lineX3,font)
+        greybutton(lineX4,font)
+        whitebuttonlil(player1table,font)
         whitebuttonlil(player2table,font)
         whitebuttonlil(player3table,font)
         whitebuttonlil(player4table,font)
@@ -522,6 +567,7 @@ while True:
         whitebuttonlil(wininfo,font)
         whitebuttonlil(totalinfo,font)
         
+    
     clock.tick(fps)
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
