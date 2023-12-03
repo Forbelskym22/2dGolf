@@ -2,8 +2,6 @@ from re import A
 import pygame,sys,time,math,random
 pygame.init()
 
-resolution= resolution_x,resolution_y = 800, 800
-screen = pygame.display.set_mode(resolution)
 
 class ball():
     def __init__(self, color,x,y, radius,mass):
@@ -188,6 +186,35 @@ class cube:
         self.width=width
         self.height=heigth
 
+level_map= [
+"XOOOOOX",
+"XOOOOOX",
+"XOOOOOX",
+"XOOOOOX",
+"XOOOOOX",
+"XOOOOOX",
+]
+tile_size=64
+resolution= resolution_x,resolution_y =  800,len(level_map)*tile_size
+screen = pygame.display.set_mode(resolution)
+
+
+
+
+
+
+class Tile(pygame.sprite.Sprite):
+    def __init__(self,pos,size):
+        super().__init__()
+        self.image= pygame.Surface((size,size))
+        self.image.fill("red")
+        self.rect= self.image.get_rect(topleft=pos)
+
+test_tile= pygame.sprite.Group(Tile((100,100),100))
+tiles= pygame.sprite.Group()
+
+tiles.add(test_tile)
+
     
         
 #---- CUBE
@@ -257,7 +284,7 @@ increasing_power = True
 
 #----
 pause = [False]
-menu = [True]
+menu = [False]
 menu2 = [False]
 game = [False]
 tabulka1 = [False]
@@ -272,6 +299,7 @@ player4color = [False]
 
 
 while True:
+    tiles.draw(screen)
     if menu[0]:
         #print(menu[0])
         screen.fill("white")
