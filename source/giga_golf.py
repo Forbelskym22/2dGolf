@@ -149,6 +149,15 @@ def blackbutton(button,font,a,b):
         a[0]= not a[0]
         b[0]= not b[0]
         time.sleep(0.1)
+def whitebuttonlil(button,font):
+    text = font.render(button.text,True,(button.t_color))
+    textrect = text.get_rect()
+    textrect.center = (button.x+button.side_a/2),(button.y+button.side_b/2)
+        
+    button=(button.x,button.y,button.side_a,button.side_b)
+    pygame.draw.rect(screen,"white",button)
+    screen.blit(text, textrect)
+    rect= pygame.Rect(button)
 
 def whitebutton(button,font):
     text = font.render(button.text,True,(button.t_color))
@@ -211,6 +220,7 @@ Player4Button = button((resolution_x/2)+100,(resolution_y/2)-220,250,40,"Player 
 #---- CAPITAL
 capital1 = button((resolution_x/2),(resolution_y/2)-200,250,40,"GIGAGOLF","Black")
 capital2 = button((resolution_x/2),(resolution_y/2)+120,250,40,"CHOOSE YOUR GAMING MODE","Black")
+capital3 = button((resolution_x/2),(resolution_y/2)-340,250,40,"SCORE TABLE","Black")
 #---- BACK
 back = button((resolution_x/2)+200,(resolution_y/2)+332,150,40,"BACK","White")
 #---- PLAYERS GAME
@@ -218,7 +228,24 @@ player1 = button((resolution_x/2)-130,(resolution_y/2)+290,250,80,"1 PLAYER","Wh
 player2 = button((resolution_x/2)-130,(resolution_y/2)-260,250,80,"2 PLAYER","White")
 player3 = button((resolution_x/2)-130,(resolution_y/2)-160,250,80,"3 PLAYER","White")
 player4 = button((resolution_x/2)-130,(resolution_y/2)-60,250,80,"4 PLAYER","White")
-#----
+#---- TABULKA na Y straně
+lineY1 = button((resolution_x/2)-240,(resolution_y/2)-300,5,800,"","White")
+#---- TABULKA na X straně
+lineX1 = button((resolution_x/2)-400,(resolution_y/2)-240,800,5,"","White")
+lineX2 = button((resolution_x/2)-400,(resolution_y/2)-80,800,5,"","White")
+lineX3 = button((resolution_x/2)-400,(resolution_y/2)+80,800,5,"","White")
+lineX4 = button((resolution_x/2)-400,(resolution_y/2)+240,800,5,"","White")
+#---- TABULKA PLAYERS
+player1table = button((resolution_x/2)-400,(resolution_y/2)-180,160,40,"PLAYER 1","black")
+player2table = button((resolution_x/2)-400,(resolution_y/2)-20,160,40,"PLAYER 2","black")
+player3table = button((resolution_x/2)-400,(resolution_y/2)+140,160,40,"PLAYER 3","black")
+player4table = button((resolution_x/2)-400,(resolution_y/2)+300,160,40,"PLAYER 4","black")
+#---- TABULKA INFO
+timeinfo = button((resolution_x/2)-210,(resolution_y/2)-280,80,40,"TIME","black")
+bumpinfo = button((resolution_x/2)-50,(resolution_y/2)-280,80,40,"BUMP","black")
+wininfo = button((resolution_x/2)+110,(resolution_y/2)-280,80,40,"WIN","black")
+totalinfo = button((resolution_x/2)+270,(resolution_y/2)-280,80,40,"TOTAL","black")
+
 
 fps=60
 clock=pygame.time.Clock()
@@ -230,14 +257,19 @@ increasing_power = True
 
 #----
 pause = [False]
-menu = [True]
+menu = [False]
 menu2 = [False]
 game = [False]
+tabulka1 = [True]
+tabulka2 = [False]
+tabulka3 = [False]
+tabulka4 = [False]
 costume = [False]
 player1color = [False]
 player2color = [False]
 player3color = [False]
 player4color = [False]
+
 
 while True:
     if menu[0]:
@@ -471,7 +503,25 @@ while True:
             ball2.draw(screen)
 
             basic_hole.draw(screen)
-
+        
+        
+    if tabulka1[0]:
+        screen.fill("white")
+        whitebutton(capital3,font2)
+        greybutton(lineY1,font)
+        greybutton(lineX1,font)
+        greybutton(lineX2,font)
+        greybutton(lineX3,font)
+        greybutton(lineX4,font)
+        whitebuttonlil(player1table,font)
+        whitebuttonlil(player2table,font)
+        whitebuttonlil(player3table,font)
+        whitebuttonlil(player4table,font)
+        whitebuttonlil(timeinfo,font)
+        whitebuttonlil(bumpinfo,font)
+        whitebuttonlil(wininfo,font)
+        whitebuttonlil(totalinfo,font)
+        
     clock.tick(fps)
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
