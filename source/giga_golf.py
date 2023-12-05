@@ -33,6 +33,7 @@ ball1 = ball("white",240,200,10,10)
 ball2 = ball("red",200,200,12,1)
 ball3 = ball("black",200,200,12,1)
 ball4 = ball("orange",200,200,12,1)
+ball_list= [ball1,ball2,ball3,ball4]
 basic_hole= hole(410,410,12)      
 
 def shot(ball):
@@ -188,12 +189,19 @@ class cube:
 
 
 level_map= [
-"XOOOOOX",
-"XOOOOOX",
-"XOOOOOX",
-"XOOOOOX",
-"XOOOOOX",
-"XOOOOOX",
+"X     X",
+"X     X",
+"X     X",
+"X     X",
+"X     X",
+"X     X",
+"X     X",
+"X  OOO   X",
+"X     X",
+"X     X",
+"X     X",
+"X     X",
+"X     X"
 ]
 tile_size=64
 resolution= resolution_x,resolution_y =  800,len(level_map)*tile_size
@@ -211,12 +219,21 @@ class Tile(pygame.sprite.Sprite):
         self.image.fill("red")
         self.rect= self.image.get_rect(topleft=pos)
 
+class interactive_TILE(pygame.sprite.Sprite):
+    def __init__(self,pos,size):
+        super().__init__()
+        self.image= pygame.Surface((size,size))
+        self.image.fill("blue")
+        self.rect= self.image.get_rect(topleft=pos)
+
+
 class Level:
     def __init__(self,level_data,surface):
         self.surface=surface
         self.setup_level(level_data)
     def setup_level(self,layout):
         self.tiles=pygame.sprite.Group()
+        self.interactive_tiles=pygame.sprite.Group()
         for row_indx,row in enumerate(layout):
             for col_indx,coll in enumerate(row):
                 if coll=="X":
@@ -224,9 +241,33 @@ class Level:
                     y=row_indx*tile_size
                     tile=Tile((x,y), tile_size)
                     self.tiles.add(tile)
-    def run(self):
-        self.tiles.draw(self.surface)
+                elif coll=="O" :
+                    x=col_indx*tile_size
+                    y=row_indx*tile_size
+                    interactive_tile=interactive_TILE((x,y), tile_size)
+                    self.interactive_tiles.add(interactive_tile)
+    def horizontal_collision(self,ball):
+        ball_rect= pygame.Rect(ball.x-ball.radius,ball.y-ball.radius,ball.radius*2,ball.radius*2)
+        pygame.draw.rect(screen, "red", ball_rect)
+        for sprite in self.tiles.sprites():
+            if sprite.rect.colliderect(ball_rect):
+                
+                if ball.velocity_x<0:
+                    ball.x=sprite.rect.right+ball.radius
+                    ball.velocity_x*=-1   
 
+                elif ball.velocity_x>0:
+                    ball.x=sprite.rect.left-ball.radius
+                    ball.velocity_x*=-1
+                    
+
+    def run(self,ball_list):
+        num=len(ball_list)
+        for i in range(num):
+            self.horizontal_collision(ball_list[i])
+        self.tiles.draw(self.surface)
+        self.interactive_tiles.draw(self.surface)
+        
 #---- LEVELS
 
 level1= Level(level_map,screen)
@@ -529,7 +570,7 @@ while True:
                     increasing_power = True
             screen.fill("chartreuse3")
             
-            level1.run()
+            level1.run(ball_list)
             
             
             
