@@ -188,18 +188,12 @@ class cube:
 
 
 level_map= [
-"",
-"",
-"",
-"",
-"",
-"",
-"",
-"",
-"",
-"",
-"",
-"",
+"XOOOOOX",
+"XOOOOOX",
+"XOOOOOX",
+"XOOOOOX",
+"XOOOOOX",
+"XOOOOOX",
 ]
 tile_size=64
 resolution= resolution_x,resolution_y =  800,len(level_map)*tile_size
