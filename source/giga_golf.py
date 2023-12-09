@@ -97,13 +97,13 @@ def ballcollision(ball,ball1):
         r_vex = ball1.velocity_x - ball.velocity_x
         r_vey = ball1.velocity_y - ball.velocity_y
         product = (r_vex * math.cos(angle)) + (r_vey * math.sin(angle))
-        print(product)
+        
 
         ball.velocity_x += product * math.cos(angle)
         ball.velocity_y += product * math.sin(angle)
         ball1.velocity_x -= product * math.cos(angle)
         ball1.velocity_y -= product * math.sin(angle)
-        print(ball.velocity_x)
+        
         overlap = ball.radius + ball1.radius - diagonal
         ball.x -= overlap * math.cos(angle) * 0.5
         ball.y -= overlap * math.sin(angle) * 0.5
@@ -250,21 +250,35 @@ class Level:
         ball_rect= pygame.Rect(ball.x-ball.radius,ball.y-ball.radius,ball.radius*2,ball.radius*2)
         pygame.draw.rect(screen, "red", ball_rect)
         for sprite in self.tiles.sprites():
-            if sprite.rect.colliderect(ball_rect):
+            print(sprite.rect.right)
+            if sprite.rect.colliderect(ball_rect) and ball_rect.top>sprite.rect.top and ball_rect.bottom < sprite.rect.bottom :
                 
-                if ball.velocity_x<0:
+                if ball.velocity_x<0 :
                     ball.x=sprite.rect.right+ball.radius
                     ball.velocity_x*=-1   
 
-                elif ball.velocity_x>0:
+                elif ball.velocity_x>0 :
                     ball.x=sprite.rect.left-ball.radius
                     ball.velocity_x*=-1
+    def vertical_collision(self,ball):
+        ball_rect= pygame.Rect(ball.x-ball.radius,ball.y-ball.radius,ball.radius*2,ball.radius*2)
+        pygame.draw.rect(screen, "red", ball_rect)
+        for sprite in self.tiles.sprites():
+            if sprite.rect.colliderect(ball_rect) and ball_rect.right>sprite.rect.left and ball_rect.left < sprite.rect.right :
+                if ball.velocity_y>0 :
+                    ball.y=sprite.rect.top-ball.radius
+                    ball.velocity_y*=-1
+                elif ball.velocity_y<0 :
+                    ball.y=sprite.rect.bottom+ball.radius
+                    ball.velocity_y*=-1  
+                
                     
 
     def run(self,ball_list):
         num=len(ball_list)
         for i in range(num):
             self.horizontal_collision(ball_list[i])
+            self.vertical_collision(ball_list[i])
         self.tiles.draw(self.surface)
         self.interactive_tiles.draw(self.surface)
         
