@@ -246,7 +246,8 @@ class Level:
                     y=row_indx*tile_size
                     interactive_tile=interactive_TILE((x,y), tile_size)
                     self.interactive_tiles.add(interactive_tile)
-    def horizontal_collision(self,ball):
+
+    def horizontal_collision_staticblock(self,ball):
         ball_rect= pygame.Rect(ball.x-ball.radius,ball.y-ball.radius,ball.radius*2,ball.radius*2)
         pygame.draw.rect(screen, "red", ball_rect)
         for sprite in self.tiles.sprites():
@@ -260,7 +261,8 @@ class Level:
                 elif ball.velocity_x>0 :
                     ball.x=sprite.rect.left-ball.radius
                     ball.velocity_x*=-1
-    def vertical_collision(self,ball):
+
+    def vertical_collision_staticblock(self,ball):
         ball_rect= pygame.Rect(ball.x-ball.radius,ball.y-ball.radius,ball.radius*2,ball.radius*2)
         pygame.draw.rect(screen, "red", ball_rect)
         for sprite in self.tiles.sprites():
@@ -271,14 +273,47 @@ class Level:
                 elif ball.velocity_y<0 :
                     ball.y=sprite.rect.bottom+ball.radius
                     ball.velocity_y*=-1  
+
+    def horizontal_collision_dynamicblock(self,ball):
+        ball_rect= pygame.Rect(ball.x-ball.radius,ball.y-ball.radius,ball.radius*2,ball.radius*2)
+        pygame.draw.rect(screen, "red", ball_rect)
+        for sprite in self.interactive_tiles.sprites():
+            print(sprite.rect.right)
+            if sprite.rect.colliderect(ball_rect) and ball_rect.top>sprite.rect.top and ball_rect.bottom < sprite.rect.bottom :
                 
+                if ball.velocity_x<0 :
+                    ball.x=sprite.rect.right+ball.radius
+                    ball.velocity_x*=-1   
+                    self.interactive_tiles.remove(sprite)
+
+                elif ball.velocity_x>0 :
+                    ball.x=sprite.rect.left-ball.radius
+                    ball.velocity_x*=-1
+                    self.interactive_tiles.remove(sprite) 
+
+    def vertical_collision_dynamicblock(self,ball):
+        ball_rect= pygame.Rect(ball.x-ball.radius,ball.y-ball.radius,ball.radius*2,ball.radius*2)
+        pygame.draw.rect(screen, "red", ball_rect)
+        for sprite in self.interactive_tiles.sprites():
+            if sprite.rect.colliderect(ball_rect) and ball_rect.right>sprite.rect.left and ball_rect.left < sprite.rect.right :
+                if ball.velocity_y>0 :
+                    ball.y=sprite.rect.top-ball.radius
+                    ball.velocity_y*=-1
+                    self.interactive_tiles.remove(sprite)
                     
+                elif ball.velocity_y<0 :
+                    ball.y=sprite.rect.bottom+ball.radius
+                    ball.velocity_y*=-1
+                    self.interactive_tiles.remove(sprite)
 
     def run(self,ball_list):
         num=len(ball_list)
         for i in range(num):
-            self.horizontal_collision(ball_list[i])
-            self.vertical_collision(ball_list[i])
+            self.horizontal_collision_staticblock(ball_list[i])
+            self.vertical_collision_staticblock(ball_list[i])
+            self.horizontal_collision_dynamicblock(ball_list[i])
+            self.vertical_collision_dynamicblock(ball_list[i])
+
         self.tiles.draw(self.surface)
         self.interactive_tiles.draw(self.surface)
         
