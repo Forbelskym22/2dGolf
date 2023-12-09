@@ -9,6 +9,8 @@ class ball():
         self.color = color
         self.x= x
         self.y= y
+        self.slowfriction=0.9
+        self.normalfriction=0.99
         self.friction = 0.99
         self.velocity_x = 0
         self.velocity_y = 0
@@ -16,6 +18,7 @@ class ball():
         self.shots = 0
         self.diameter_cur=100
         self.mass= mass
+        self.hitbox=False
 
     def draw(self, screen):
         pygame.draw.circle(screen, self.color, (self.x,self.y), self.radius)
@@ -135,7 +138,7 @@ class button:
         self.text=text
         self.t_color=t_color
 
-def blackbutton(button,font,a,b):
+def blackbutton(button,font,a,b,c):
     text = font.render(button.text,True,(button.t_color))
     textrect = text.get_rect()
     textrect.center = (button.x+button.side_a/2),(button.y+button.side_b/2)
@@ -147,6 +150,7 @@ def blackbutton(button,font,a,b):
     if rect.collidepoint(pygame.mouse.get_pos()) and pygame.mouse.get_pressed()[0]:
         a[0]= not a[0]
         b[0]= not b[0]
+        c[0]= not c[0]
         time.sleep(0.1)
 def whitebuttonlil(button,font):
     text = font.render(button.text,True,(button.t_color))
@@ -191,10 +195,10 @@ class cube:
 level_map= [
 "X     X",
 "X     X",
-"X     X",
-"X     X",
-"X     X",
-"X     X",
+"X  S  X",
+"X  S  X",
+"X  S  X",
+"X  S  X",
 "X     X",
 "X  OOO   X",
 "X     X",
@@ -216,15 +220,22 @@ class Tile(pygame.sprite.Sprite):
     def __init__(self,pos,size):
         super().__init__()
         self.image= pygame.Surface((size,size))
-        self.image.fill("red")
+        self.image.fill("grey")
         self.rect= self.image.get_rect(topleft=pos)
 
-class interactive_TILE(pygame.sprite.Sprite):
+class interactive_Tile(pygame.sprite.Sprite):
     def __init__(self,pos,size):
         super().__init__()
         self.image= pygame.Surface((size,size))
-        self.image.fill("blue")
+        self.image.fill("grey")
         self.rect= self.image.get_rect(topleft=pos)
+class sand_Tile(pygame.sprite.Sprite):
+    def __init__(self,pos,size,effect):
+        super().__init__()
+        self.image= pygame.Surface((size,size))
+        self.image.fill("yellow")
+        self.rect= self.image.get_rect(topleft=pos)
+        self.effect= effect
 
 
 class Level:
@@ -234,6 +245,7 @@ class Level:
     def setup_level(self,layout):
         self.tiles=pygame.sprite.Group()
         self.interactive_tiles=pygame.sprite.Group()
+        self.sand_tiles= pygame.sprite.Group()
         for row_indx,row in enumerate(layout):
             for col_indx,coll in enumerate(row):
                 if coll=="X":
@@ -244,14 +256,19 @@ class Level:
                 elif coll=="O" :
                     x=col_indx*tile_size
                     y=row_indx*tile_size
-                    interactive_tile=interactive_TILE((x,y), tile_size)
+                    interactive_tile=interactive_Tile((x,y), tile_size)
                     self.interactive_tiles.add(interactive_tile)
+                elif coll=="S":
+                    x=col_indx*tile_size
+                    y=row_indx*tile_size
+                    sand_tile=sand_Tile((x,y), tile_size,2)
+                    self.sand_tiles.add(sand_tile)
 
     def horizontal_collision_staticblock(self,ball):
         ball_rect= pygame.Rect(ball.x-ball.radius,ball.y-ball.radius,ball.radius*2,ball.radius*2)
-        pygame.draw.rect(screen, "red", ball_rect)
+        if ball.hitbox:
+            pygame.draw.rect(screen, "red", ball_rect)
         for sprite in self.tiles.sprites():
-            print(sprite.rect.right)
             if sprite.rect.colliderect(ball_rect) and ball_rect.top>sprite.rect.top and ball_rect.bottom < sprite.rect.bottom :
                 
                 if ball.velocity_x<0 :
@@ -264,7 +281,6 @@ class Level:
 
     def vertical_collision_staticblock(self,ball):
         ball_rect= pygame.Rect(ball.x-ball.radius,ball.y-ball.radius,ball.radius*2,ball.radius*2)
-        pygame.draw.rect(screen, "red", ball_rect)
         for sprite in self.tiles.sprites():
             if sprite.rect.colliderect(ball_rect) and ball_rect.right>sprite.rect.left and ball_rect.left < sprite.rect.right :
                 if ball.velocity_y>0 :
@@ -276,9 +292,7 @@ class Level:
 
     def horizontal_collision_dynamicblock(self,ball):
         ball_rect= pygame.Rect(ball.x-ball.radius,ball.y-ball.radius,ball.radius*2,ball.radius*2)
-        pygame.draw.rect(screen, "red", ball_rect)
         for sprite in self.interactive_tiles.sprites():
-            print(sprite.rect.right)
             if sprite.rect.colliderect(ball_rect) and ball_rect.top>sprite.rect.top and ball_rect.bottom < sprite.rect.bottom :
                 
                 if ball.velocity_x<0 :
@@ -293,7 +307,6 @@ class Level:
 
     def vertical_collision_dynamicblock(self,ball):
         ball_rect= pygame.Rect(ball.x-ball.radius,ball.y-ball.radius,ball.radius*2,ball.radius*2)
-        pygame.draw.rect(screen, "red", ball_rect)
         for sprite in self.interactive_tiles.sprites():
             if sprite.rect.colliderect(ball_rect) and ball_rect.right>sprite.rect.left and ball_rect.left < sprite.rect.right :
                 if ball.velocity_y>0 :
@@ -306,6 +319,16 @@ class Level:
                     ball.velocity_y*=-1
                     self.interactive_tiles.remove(sprite)
 
+    def sand_collision(self,ball):
+        ball_rect= pygame.Rect(ball.x-ball.radius,ball.y-ball.radius,ball.radius*2,ball.radius*2)
+        for sprite in self.sand_tiles.sprites():
+            if sprite.rect.colliderect(ball_rect):
+                ball.friction= ball.slowfriction
+            else:
+                ball.friction= ball.normalfriction
+
+
+
     def run(self,ball_list):
         num=len(ball_list)
         for i in range(num):
@@ -313,9 +336,10 @@ class Level:
             self.vertical_collision_staticblock(ball_list[i])
             self.horizontal_collision_dynamicblock(ball_list[i])
             self.vertical_collision_dynamicblock(ball_list[i])
-
+            self.sand_collision(ball_list[i])
         self.tiles.draw(self.surface)
         self.interactive_tiles.draw(self.surface)
+        self.sand_tiles.draw(self.surface)
         
 #---- LEVELS
 
@@ -390,39 +414,54 @@ increasing_power = True
 pause = [False]
 menu = [True]
 menu2 = [False]
+
 game = [False]
+game1=[False]
+game2 = [False]
+game3 = [False]
+game4 = [False]
+
 tabulka1 = [False]
 tabulka2 = [False]
 tabulka3 = [False]
 tabulka4 = [False]
+
 costume = [False]
 player1color = [False]
 player2color = [False]
 player3color = [False]
 player4color = [False]
 
+none= [True]
 
 while True:
     if menu[0]:
         #print(menu[0])
         screen.fill("white")
-        blackbutton(cosmetics_button,font,menu,player1color)
-        blackbutton(play_button,font,menu,menu2)
+        blackbutton(cosmetics_button,font,menu,player1color,none)
+        blackbutton(play_button,font,menu,menu2,none)
         whitebutton(capital1,font2)
     if menu2[0]:
         screen.fill("white")
-        blackbutton(player1, font, menu2,game)
-        blackbutton(player2,font,menu2,game)
-        blackbutton(player3,font,menu2,game)
-        blackbutton(player4,font,menu2,game)
-        blackbutton(back,font,menu2,menu)
+        blackbutton(player1, font, menu2,game1,game)
+        
+        blackbutton(player2,font,menu2,game2,game)
+
+        blackbutton(player3,font,menu2,game3,game)
+        
+
+        blackbutton(player4,font,menu2,game4,game)
+        
+
+        
+
         whitebutton(capital2,font3)
     
 
     if player1color[0]:
         screen.fill("white")
-        blackbutton(back,font,player1color,menu)
-        blackbutton(Player1Button,font,player1color,player2color)
+        blackbutton(back,font,player1color,menu,none)
+        blackbutton(Player1Button,font,player1color,player2color,none)
         greybutton(Player2Button,font)
         greybutton(Player3Button,font)
         greybutton(Player4Button,font)
@@ -466,8 +505,8 @@ while True:
 
     if player2color[0]:
         screen.fill("white")
-        blackbutton(back,font,player2color,menu)
-        blackbutton(Player2Button,font,player2color,player3color)
+        blackbutton(back,font,player2color,menu,none)
+        blackbutton(Player2Button,font,player2color,player3color,none)
         greybutton(Player1Button,font)
         greybutton(Player3Button,font)
         greybutton(Player4Button,font)
@@ -510,8 +549,8 @@ while True:
         
     if player3color[0]:
         screen.fill("white")
-        blackbutton(back,font,player3color,menu)
-        blackbutton(Player3Button,font,player3color,player4color)
+        blackbutton(back,font,player3color,menu,none)
+        blackbutton(Player3Button,font,player3color,player4color,none)
         greybutton(Player1Button,font)
         greybutton(Player2Button,font)
         greybutton(Player4Button,font)
@@ -555,8 +594,8 @@ while True:
 
     if player4color[0]:
         screen.fill("white")
-        blackbutton(back,font,player4color,menu)
-        blackbutton(Player4Button,font,player4color,player1color)
+        blackbutton(back,font,player4color,menu,none)
+        blackbutton(Player4Button,font,player4color,player1color,none)
         greybutton(Player1Button,font)
         greybutton(Player2Button,font)
         greybutton(Player3Button,font)
@@ -596,49 +635,7 @@ while True:
         color_b4=(cube12.y-100)/(600/255)
         ball4.color=(color_r4,color_g4,color_b4)
 
-    if game[0]:
-        if pause: 
-            time.sleep(0.5)
-            pause = False
-        
-        else:
-            #pygame.draw.line(screen,"black",(ball1.x,ball1.y),[ball1.shot_x,ball1.shot_y],5)
-            right_mouse_pressed = pygame.mouse.get_pressed()[2]
-            if right_mouse_pressed and not ball1.moving:
-                    if increasing_power:
-                        current_power += power_increment
-                        #print(current_power)
-                        if current_power >= max_power:
-                            increasing_power = False
-                        
-            elif current_power > min_power:
-                current_power -= power_increment
-                increasing_power = True
-                #print(current_power)
-                if current_power <= min_power:
-                    increasing_power = True
-            screen.fill("chartreuse3")
-            
-            level1.run(ball_list)
-            
-            
-            
-            #odrážení od hran
-            border_collision(ball1)
-            movement(ball1)
-            movement(ball2)
-            shot(ball1)
-            ballcollision(ball1,ball2)
-            movement(ball2)
-            border_collision(ball2)
-            
-
-            collision(ball1,basic_hole)
-            ball1.draw(screen)
-            ball2.draw(screen)
-
-
-            basic_hole.draw(screen)
+    
         
         
     if tabulka1[0]:
@@ -703,10 +700,61 @@ while True:
         whitebuttonlil(wininfo,font)
         whitebuttonlil(totalinfo,font)
         
-    
+    if game[0]:
+        if pause: 
+            time.sleep(0.5)
+            pause = False
+        
+        else:
+            #výpočet síly míčku
+            right_mouse_pressed = pygame.mouse.get_pressed()[2]
+            if right_mouse_pressed and not ball1.moving:
+                    if increasing_power:
+                        current_power += power_increment
+                        #print(current_power)
+                        if current_power >= max_power:
+                            increasing_power = False
+                        
+            elif current_power > min_power:
+                current_power -= power_increment
+                increasing_power = True
+                if current_power <= min_power:
+                    increasing_power = True
+
+            #jeden míček
+            if game1[0]:
+               #level 
+                screen.fill("chartreuse3")
+                level1.run(ball_list)
+                
+                
+                #míček
+                border_collision(ball1)
+                movement(ball1)
+                shot(ball1)
+                ball1.draw(screen)
+                
+                #jamka
+                collision(ball1,basic_hole)
+                basic_hole.draw(screen)
+            #dva míčky
+            if game2[0]:
+                pass
+            #tři míčky
+            if game3[0]:
+                pass
+            #čtyři míčky
+            if game4[0]:
+                pass
+
+
+    #nastavení fps       
     clock.tick(fps)
+    #vypnutí okna
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
             sys.exit()
+    
     pygame.display.update()
+
