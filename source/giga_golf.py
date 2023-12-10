@@ -38,10 +38,10 @@ class hole():
     def draw(self, screen):
         pygame.draw.circle(screen, self.color, (self.x,self.y), self.radius)
 
-ball1 = ball("white",240,200,10,10,False,0)
-ball2 = ball("red",200,200,12,1,False,0)
-ball3 = ball("black",200,200,12,1,False,0)
-ball4 = ball("orange",200,200,12,1,False,0)
+ball1 = ball("white",240,200,10,10,1,0)
+ball2 = ball("red",200,200,12,1,0,0)
+ball3 = ball("black",280,200,12,1,0,0)
+ball4 = ball("orange",320,200,12,1,0,0)
 ball_list= [ball1,ball2,ball3,ball4]
 
 def shot(ball):
@@ -57,7 +57,6 @@ def shot(ball):
         strana_y=ball.diameter_cur*math.sin(ball_angle)
         pygame.draw.line(screen,"black",(ball.x,ball.y),[ball.x+strana_x,ball.y+strana_y],5)
         pygame.draw.line(screen,"red",(ball.x,ball.y),[ball.x+shot_x*max_power,ball.y+shot_y*max_power],5)
-            
 
             
 
@@ -67,6 +66,8 @@ def shot(ball):
         ball.velocity_y= shot_y
         ball.moving = True
         ball.shots +=1
+        
+        
 
 
 def movement(ball):
@@ -84,7 +85,12 @@ def movement(ball):
             ball.moving = False
             ball.velocity_x=0
             ball.velocity_y=0
+            ball.turn=0
             increasing_power=True
+            return True
+            
+    return False
+    
 
 
 
@@ -311,6 +317,7 @@ class Level:
 
         if diagonal <= ((self.normal_hole.radius-self.normal_hole.tolerance)+(ball.radius-self.normal_hole.tolerance))**2:
             ball.finish=1
+            ball.turn=0
     def collision_staticblock(self,ball):
         ball_rect= pygame.Rect(ball.x-ball.radius,ball.y-ball.radius,ball.radius*2,ball.radius*2)
         if ball.hitbox:
@@ -765,12 +772,13 @@ while True:
         else:
             #výpočet síly míčku
             right_mouse_pressed = pygame.mouse.get_pressed()[2]
-            if right_mouse_pressed and not ball1.moving:
-                    if increasing_power:
+            if right_mouse_pressed:
+                    if increasing_power and not ball1.moving or not ball2.moving or not ball3.moving or not ball4.moving:
                         current_power += power_increment
                         #print(current_power)
                         if current_power >= max_power:
                             increasing_power = False
+                            
                         
             elif current_power > min_power:
                 current_power -= power_increment
@@ -798,13 +806,98 @@ while True:
 
             #dva míčky
             if game2[0]:
-                pass
+                 #level 
+                screen.fill("chartreuse3")
+                if level1.finished !=True :
+                    level1.run(ball_list)
+
+                #míček
+                
+                for i in range(2):
+                    if ball_list[i].finish == 0:
+                        if ball_list[i].turn == 1:
+                            border_collision(ball_list[i])
+                            movement(ball_list[i])
+                            shot(ball_list[i])
+                                                        
+                            if movement(ball_list[i]):
+                                next_index2= i+1 
+                                ball_list[next_index2].turn = 1
+                        elif ball_list[0].turn==0 and ball_list[1].turn==0:
+                            ball_list[0].turn=1   
+
+                    else:
+                        next_index2= i+1 %2
+                        ball_list[next_index2].turn=1   
+                        increasing_power=True   
+
+                    if ball_list[i].finish == 0:
+                        ball_list[i].draw(screen)
+                        
             #tři míčky
             if game3[0]:
-                pass
+                 #level 
+                screen.fill("chartreuse3")
+                if level1.finished !=True :
+                    level1.run(ball_list)
+                jednou=True
+                #míček
+                for i in range(3):
+                    if i==2:
+                        i=2
+
+
+                    if ball_list[i].finish == 0:
+                        if ball_list[i].turn == 1:
+                            
+                            border_collision(ball_list[i])
+                            movement(ball_list[i])
+                            shot(ball_list[i])
+
+                            if ball_list[i].turn==0:
+                                next_index3= (i+1) %3 
+                                print("předáno")
+                                ball_list[next_index3].turn = 1  
+
+                    else:
+                       ball_list[i].turn==0     
+                       next_index3= (i+1) %3 
+                       ball_list[next_index3].turn = 1  
+
+
+                    if ball_list[i].finish == 0:
+                        ball_list[i].draw(screen)
             #čtyři míčky
             if game4[0]:
-                pass
+                 #level 
+                screen.fill("chartreuse3")
+                if level1.finished !=True :
+                    level1.run(ball_list)
+
+                #míček
+                #míček
+                for i in range(4):
+                    if ball_list[i].finish == 0:
+                        if ball_list[i].turn == 1:
+                            border_collision(ball_list[i])
+                            movement(ball_list[i])
+                            shot(ball_list[i])
+                            print(i)                        
+                            if movement(ball_list[i]):
+                                next_index4 = (i + 1) % 4
+                                ball_list[(next_index4)].turn = 1
+                                
+                        elif ball_list[0].turn==0 and ball_list[1].turn==0 and ball_list[2].turn==0:
+                            ball_list[0].turn=1   
+
+                    else:
+                        next_index4 = (i + 1) % 4
+                        ball_list[next_index4].turn=1   
+                        increasing_power=True   
+
+                    if ball_list[i].finish == 0:
+                        ball_list[i].draw(screen)
+
     else:
         generator=True
 
