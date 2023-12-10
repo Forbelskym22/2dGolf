@@ -4,7 +4,7 @@ pygame.init()
 
 
 class ball():
-    def __init__(self, color,x,y, radius,mass):
+    def __init__(self, color,x,y, radius,mass,turn):
         self.radius = radius
         self.color = color
         self.x= x
@@ -20,6 +20,8 @@ class ball():
         self.mass= mass
         self.hitbox=False
         self.collision_tolerance=10
+        self.turn=turn
+        self.turnnum=0
 
 
     def draw(self, screen):
@@ -34,11 +36,12 @@ class hole():
     def draw(self, screen):
         pygame.draw.circle(screen, self.color, (self.x,self.y), self.radius)
 
-ball1 = ball("white",240,200,10,10)
-ball2 = ball("red",200,200,12,1)
-ball3 = ball("black",200,200,12,1)
-ball4 = ball("orange",200,200,12,1)
+ball1 = ball("white",240,200,10,10,False)
+ball2 = ball("red",200,200,12,1,False)
+ball3 = ball("black",200,200,12,1,False)
+ball4 = ball("orange",200,200,12,1,False)
 ball_list= [ball1,ball2,ball3,ball4]
+ball_turn= [ball1.turnnum,ball2.turnnum,ball3.turnnum,ball4.turnnum]
 basic_hole= hole(410,410,12)      
 
 def shot(ball):
@@ -428,6 +431,8 @@ player2color = [False]
 player3color = [False]
 player4color = [False]
 
+generator=True
+
 none= [True]
 
 while True:
@@ -697,52 +702,68 @@ while True:
         whitebuttonlil(totalinfo,font)
         
     if game[0]:
-        if pause: 
-            time.sleep(0.5)
-            pause = False
-        
+        if generator:
+            for ball in ball_list:
+                ball.turnnum= random.randint(1,4)
+                print(ball)
+                print(ball.turnnum)
+
+                if len(ball_turn) != len(set(ball_turn)):
+                    print("duplicitní")
+                else:
+                    generator= False
         else:
-            #výpočet síly míčku
-            right_mouse_pressed = pygame.mouse.get_pressed()[2]
-            if right_mouse_pressed and not ball1.moving:
-                    if increasing_power:
-                        current_power += power_increment
-                        #print(current_power)
-                        if current_power >= max_power:
-                            increasing_power = False
-                        
-            elif current_power > min_power:
-                current_power -= power_increment
-                increasing_power = True
-                if current_power <= min_power:
+
+
+
+            
+            if pause: 
+                time.sleep(0.5)
+                pause = False
+            
+            else:
+                #výpočet síly míčku
+                right_mouse_pressed = pygame.mouse.get_pressed()[2]
+                if right_mouse_pressed and not ball1.moving:
+                        if increasing_power:
+                            current_power += power_increment
+                            #print(current_power)
+                            if current_power >= max_power:
+                                increasing_power = False
+                            
+                elif current_power > min_power:
+                    current_power -= power_increment
                     increasing_power = True
+                    if current_power <= min_power:
+                        increasing_power = True
 
-            #jeden míček
-            if game1[0]:
-               #level 
-                screen.fill("chartreuse3")
-                level1.run(ball_list)
-                
-                
-                #míček
-                border_collision(ball1)
-                movement(ball1)
-                shot(ball1)
-                ball1.draw(screen)
-                
-                #jamka
-                collision(ball1,basic_hole)
-                basic_hole.draw(screen)
-            #dva míčky
-            if game2[0]:
-                pass
-            #tři míčky
-            if game3[0]:
-                pass
-            #čtyři míčky
-            if game4[0]:
-                pass
-
+                #jeden míček
+                if game1[0]:
+                #level 
+                    screen.fill("chartreuse3")
+                    level1.run(ball_list)
+                    
+                    
+                    #míček
+                    border_collision(ball1)
+                    movement(ball1)
+                    shot(ball1)
+                    ball1.draw(screen)
+                    
+                    #jamka
+                    collision(ball1,basic_hole)
+                    basic_hole.draw(screen)
+                #dva míčky
+                if game2[0]:
+                    pass
+                #tři míčky
+                if game3[0]:
+                    pass
+                #čtyři míčky
+                if game4[0]:
+                    pass
+    else:
+        generator=True
 
     #nastavení fps       
     clock.tick(fps)
