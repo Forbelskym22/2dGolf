@@ -4,7 +4,7 @@ pygame.init()
 
 
 class ball():
-    def __init__(self, color,x,y, radius,mass,turn):
+    def __init__(self, color,x,y, radius,mass,turn, finish):
         self.radius = radius
         self.color = color
         self.x= x
@@ -22,26 +22,27 @@ class ball():
         self.collision_tolerance=10
         self.turn=turn
         self.turnnum=0
+        self.finish= finish
 
 
     def draw(self, screen):
         pygame.draw.circle(screen, self.color, (self.x,self.y), self.radius)
 
 class hole():
-    def __init__(self,x,y,radius):
+    def __init__(self,x,y):
         self.color= "black"
         self.x=x
         self.y=y
-        self.radius= radius
+        self.radius= 12
+        self.tolerance= 6
     def draw(self, screen):
         pygame.draw.circle(screen, self.color, (self.x,self.y), self.radius)
 
-ball1 = ball("white",240,200,10,10,False)
-ball2 = ball("red",200,200,12,1,False)
-ball3 = ball("black",200,200,12,1,False)
-ball4 = ball("orange",200,200,12,1,False)
+ball1 = ball("white",240,200,10,10,False,0)
+ball2 = ball("red",200,200,12,1,False,0)
+ball3 = ball("black",200,200,12,1,False,0)
+ball4 = ball("orange",200,200,12,1,False,0)
 ball_list= [ball1,ball2,ball3,ball4]
-basic_hole= hole(410,410,12)      
 
 def shot(ball):
     ball_angle = math.atan2(pygame.mouse.get_pos()[1]-ball.y, pygame.mouse.get_pos()[0]-ball.x)
@@ -89,10 +90,7 @@ def movement(ball):
 
 
 
-def collision(ball,hole):
-    diagonal=(ball.x-hole.x)**2+(ball.y-hole.y)**2  #diagonal to the power of 2
-    if diagonal <= (hole.radius+ball.radius)**2:
-        ball.color=(random.randint(1,255),random.randint(1,255),random.randint(1,255))
+
 
 def ballcollision(ball,ball1):
     diagonal=math.sqrt((ball.x - ball1.x)**2 + (ball.y - ball1.y)**2) 
@@ -196,23 +194,57 @@ class cube:
         self.height=heigth
 
 
-level_map= [
-"XXXXXXXX",
-"OO  OOOO",
-"OO  OOOO",
-"OO  OOOO",
-"XXXXXXXX",
-"OOOOOOOO",
-"OOOOOOOO",
-"OOOOOOOO",
-"OOOOOOOO",
-"OOOOOOOO",
-"OOOOOOOO",
-"OOOOOOOO",
-"OOOOOOOO"
+level1_map= [
+"H",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
 ]
+
+level2_map= [
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+]
+
+level3_map= [
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+]
+
+
 tile_size=64
-resolution= resolution_x,resolution_y =  800,len(level_map)*tile_size
+resolution= resolution_x,resolution_y =  800,len(level1_map)*tile_size
 screen = pygame.display.set_mode(resolution)
 
 
@@ -243,9 +275,11 @@ class sand_Tile(pygame.sprite.Sprite):
 
 
 class Level:
-    def __init__(self,level_data,surface):
+    def __init__(self,level_data,surface,finished):
+        
         self.surface=surface
         self.setup_level(level_data)
+        self.finished=finished
     def setup_level(self,layout):
         self.tiles=pygame.sprite.Group()
         self.interactive_tiles=pygame.sprite.Group()
@@ -267,7 +301,16 @@ class Level:
                     y=row_indx*tile_size
                     sand_tile=sand_Tile((x,y), tile_size,2)
                     self.sand_tiles.add(sand_tile)
+                elif coll=="H":
+                    x=(col_indx*tile_size)+tile_size/2
+                    y=(row_indx*tile_size)+tile_size/2
+                    self.normal_hole= hole(x,y)
 
+    def hole_collision(self,ball):
+        diagonal=(ball.x-self.normal_hole.x)**2+(ball.y-self.normal_hole.y)**2
+
+        if diagonal <= ((self.normal_hole.radius-self.normal_hole.tolerance)+(ball.radius-self.normal_hole.tolerance))**2:
+            ball.finish=1
     def collision_staticblock(self,ball):
         ball_rect= pygame.Rect(ball.x-ball.radius,ball.y-ball.radius,ball.radius*2,ball.radius*2)
         if ball.hitbox:
@@ -335,13 +378,20 @@ class Level:
             self.collision_staticblock(ball_list[i])
             self.collision_dynamicblock(ball_list[i])
             self.sand_collision(ball_list[i])
+            self.hole_collision(ball_list[i])
         self.tiles.draw(self.surface)
         self.interactive_tiles.draw(self.surface)
         self.sand_tiles.draw(self.surface)
+        self.normal_hole.draw(screen)
+
+
+
         
 #---- LEVELS
 
-level1= Level(level_map,screen)
+level1= Level(level1_map,screen,False)
+level2= Level(level2_map,screen,True)
+level3= Level(level3_map,screen,True)
 
 #---- CUBE
 cube1= cube(100,50,"black",30,20)
@@ -713,55 +763,48 @@ while True:
             
 
         else:
-
-
-
-            
-            if pause: 
-                time.sleep(0.5)
-                pause = False
-            
-            else:
-                #výpočet síly míčku
-                right_mouse_pressed = pygame.mouse.get_pressed()[2]
-                if right_mouse_pressed and not ball1.moving:
-                        if increasing_power:
-                            current_power += power_increment
-                            #print(current_power)
-                            if current_power >= max_power:
-                                increasing_power = False
-                            
-                elif current_power > min_power:
-                    current_power -= power_increment
+            #výpočet síly míčku
+            right_mouse_pressed = pygame.mouse.get_pressed()[2]
+            if right_mouse_pressed and not ball1.moving:
+                    if increasing_power:
+                        current_power += power_increment
+                        #print(current_power)
+                        if current_power >= max_power:
+                            increasing_power = False
+                        
+            elif current_power > min_power:
+                current_power -= power_increment
+                increasing_power = True
+                if current_power <= min_power:
                     increasing_power = True
-                    if current_power <= min_power:
-                        increasing_power = True
 
-                #jeden míček
-                if game1[0]:
-                #level 
-                    screen.fill("chartreuse3")
+            #jeden míček
+            if game1[0]:
+            #level 
+                screen.fill("chartreuse3")
+                if level1.finished !=True :
                     level1.run(ball_list)
+                
+                
+                #míček
+                for i in range(1):
+                    if ball_list[i].finish == 0:
+                        border_collision(ball_list[i])
+                        movement(ball_list[i])
+                        shot(ball_list[i])
+                        ball_list[i].draw(screen)
                     
-                    
-                    #míček
-                    border_collision(ball1)
-                    movement(ball1)
-                    shot(ball1)
-                    ball1.draw(screen)
-                    
-                    #jamka
-                    collision(ball1,basic_hole)
-                    basic_hole.draw(screen)
-                #dva míčky
-                if game2[0]:
-                    pass
-                #tři míčky
-                if game3[0]:
-                    pass
-                #čtyři míčky
-                if game4[0]:
-                    pass
+
+
+            #dva míčky
+            if game2[0]:
+                pass
+            #tři míčky
+            if game3[0]:
+                pass
+            #čtyři míčky
+            if game4[0]:
+                pass
     else:
         generator=True
 
