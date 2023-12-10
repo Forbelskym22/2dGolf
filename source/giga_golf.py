@@ -43,6 +43,7 @@ ball2 = ball("red",200,200,12,1,0,0)
 ball3 = ball("black",280,200,12,1,0,0)
 ball4 = ball("orange",320,200,12,1,0,0)
 ball_list= [ball1,ball2,ball3,ball4]
+removed_balls= []
 
 def shot(ball):
     ball_angle = math.atan2(pygame.mouse.get_pos()[1]-ball.y, pygame.mouse.get_pos()[0]-ball.x)
@@ -87,9 +88,8 @@ def movement(ball):
             ball.velocity_y=0
             ball.turn=0
             increasing_power=True
-            return True
             
-    return False
+    
     
 
 
@@ -895,6 +895,11 @@ while True:
                         
             #tři míčky
             if game3[0]:
+                if len(ball_list)==4:
+                    removed_balls.append(ball_list[3]) 
+                    ball_list.remove(ball_list[3])
+
+
                  #level 
                 screen.fill("chartreuse3")
                 if level1.finished !=True :
@@ -902,30 +907,25 @@ while True:
                 jednou=True
                 #míček
                 for i in range(3):
-                    if i==2:
-                        i=2
-
-
                     if ball_list[i].finish == 0:
+                        print(i)    
+
                         if ball_list[i].turn == 1:
-                            
                             border_collision(ball_list[i])
                             movement(ball_list[i])
+                            
                             shot(ball_list[i])
-
+                            
                             if ball_list[i].turn==0:
                                 next_index3= (i+1) %3 
-                                print("předáno")
-                                ball_list[next_index3].turn = 1  
-
-                    else:
-                       ball_list[i].turn==0     
-                       next_index3= (i+1) %3 
-                       ball_list[next_index3].turn = 1  
-
-
-                    if ball_list[i].finish == 0:
+                                ball_list[next_index3].turn = 1 
                         ball_list[i].draw(screen)
+                    
+                    
+
+
+
+                        
             #čtyři míčky
             if game4[0]:
                  #level 
@@ -950,9 +950,8 @@ while True:
                             ball_list[0].turn=1   
 
                     else:
-                        next_index4 = (i + 1) % 4
-                        ball_list[next_index4].turn=1   
-                        increasing_power=True   
+                        
+                        ball_list.remove(ball_list[i]) 
 
                     if ball_list[i].finish == 0:
                         ball_list[i].draw(screen)
