@@ -486,7 +486,7 @@ increasing_power = True
 
 #----
 pause = [False]
-menu = [False]
+menu = [True]
 menu2 = [False]
 
 game = [False]
@@ -498,7 +498,7 @@ game4 = [False]
 tabulka1 = [False]
 tabulka2 = [False]
 tabulka3 = [False]
-tabulka4 = [True]
+tabulka4 = [False]
 
 costume = [False]
 player1color = [False]
@@ -727,6 +727,10 @@ while True:
         whitebuttonlil(bumpinfo,font)
         whitebuttonlil(wininfo,font)
         whitebuttonlil(totalinfo,font)
+        whitebuttonlil(a1,font)
+        whitebuttonlil(b1,font)
+        whitebuttonlil(c1,font)
+        whitebuttonlil(d1,font)
     
     if tabulka2[0]:
         screen.fill("white")
@@ -742,6 +746,14 @@ while True:
         whitebuttonlil(bumpinfo,font)
         whitebuttonlil(wininfo,font)
         whitebuttonlil(totalinfo,font)
+        whitebuttonlil(a1,font)
+        whitebuttonlil(a2,font)
+        whitebuttonlil(b1,font)
+        whitebuttonlil(b2,font)
+        whitebuttonlil(c1,font)
+        whitebuttonlil(c2,font)
+        whitebuttonlil(d1,font)
+        whitebuttonlil(d2,font)
     
     if tabulka3[0]:
         screen.fill("white")
@@ -758,6 +770,18 @@ while True:
         whitebuttonlil(bumpinfo,font)
         whitebuttonlil(wininfo,font)
         whitebuttonlil(totalinfo,font)
+        whitebuttonlil(a1,font)
+        whitebuttonlil(a2,font)
+        whitebuttonlil(a3,font)
+        whitebuttonlil(b1,font)
+        whitebuttonlil(b2,font)
+        whitebuttonlil(b3,font)
+        whitebuttonlil(c1,font)
+        whitebuttonlil(c2,font)
+        whitebuttonlil(c3,font)
+        whitebuttonlil(d1,font)
+        whitebuttonlil(d2,font)
+        whitebuttonlil(d3,font)
         
     if tabulka4[0]:
         screen.fill("white")
