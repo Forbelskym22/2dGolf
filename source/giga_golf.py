@@ -41,7 +41,6 @@ ball2 = ball("red",200,200,12,1,False)
 ball3 = ball("black",200,200,12,1,False)
 ball4 = ball("orange",200,200,12,1,False)
 ball_list= [ball1,ball2,ball3,ball4]
-ball_turn= [ball1.turnnum,ball2.turnnum,ball3.turnnum,ball4.turnnum]
 basic_hole= hole(410,410,12)      
 
 def shot(ball):
@@ -703,15 +702,16 @@ while True:
         
     if game[0]:
         if generator:
-            for ball in ball_list:
-                ball.turnnum= random.randint(1,4)
-                print(ball)
-                print(ball.turnnum)
+            for i in range(0,3):
+                player_number_list=[1,2,3,4]
 
-                if len(ball_turn) != len(set(ball_turn)):
-                    print("duplicitní")
-                else:
-                    generator= False
+                player_number_list = random.sample(player_number_list,4)
+
+            for i, ball in enumerate(ball_list):
+                ball.turnnum += player_number_list[i]
+            generator=False
+            
+
         else:
 
 
