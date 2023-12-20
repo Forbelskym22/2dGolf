@@ -2,14 +2,13 @@ from re import A
 import pygame,sys,time,math,random
 pygame.init()
 
-
 class ball():
-    def __init__(self, color,x,y, radius,mass,turn, finish):
+    def __init__(self, color,x,y, radius,turn, finish,shot):
         self.radius = radius
         self.color = color
         self.x= x
         self.y= y
-        self.slowfriction=0.9
+        self.slowfriction=0.5
         self.normalfriction=0.99
         self.friction = 0.99
         self.velocity_x = 0
@@ -17,12 +16,11 @@ class ball():
         self.moving = False
         self.shots = 0
         self.diameter_cur=100
-        self.mass= mass
         self.hitbox=False
         self.collision_tolerance=10
         self.turn=turn
-        self.turnnum=0
         self.finish= finish
+        self.shot=shot
 
 
     def draw(self, screen):
@@ -38,10 +36,10 @@ class hole():
     def draw(self, screen):
         pygame.draw.circle(screen, self.color, (self.x,self.y), self.radius)
 
-ball1 = ball("white",240,200,10,10,1,0)
-ball2 = ball("red",200,200,12,1,0,0)
-ball3 = ball("black",280,200,12,1,0,0)
-ball4 = ball("orange",320,200,12,1,0,0)
+ball1 = ball("white",240,200,12,1,0,0)
+ball2 = ball("aqua",200,200,12,0,0,0)
+ball3 = ball("red",280,200,12,0,0,0)
+ball4 = ball("orange",320,200,12,0,0,0)
 ball_list= [ball1,ball2,ball3,ball4]
 removed_balls= []
 
@@ -62,17 +60,19 @@ def shot(ball):
             
 
     if not ball.moving and pygame.mouse.get_pressed()[0]:
-        
+        ball.shot=1
         ball.velocity_x = shot_x
         ball.velocity_y= shot_y
         ball.moving = True
-        ball.shots +=1
+        ball.shots +=1  
+    
+    
         
         
 
 
 def movement(ball):
-    if ball.velocity_x>0.1 or ball.velocity_y > 0.1:       
+    if abs(ball.velocity_x)>0.1 or abs(ball.velocity_y) > 0.1:       
         ball.moving=True
        
     if ball.moving:
@@ -80,15 +80,19 @@ def movement(ball):
         ball.velocity_y= ball.velocity_y*ball.friction
         ball.x += ball.velocity_x
         ball.y += ball.velocity_y
-
-def stoping(ball):
-    if abs(ball.velocity_x)<0.1 and abs(ball.velocity_y)<0.1 and ball.moving :
+    if abs(ball.velocity_x)<0.1 and abs(ball.velocity_y)<0.1 :
         ball.moving = False
         ball.velocity_x=0
         ball.velocity_y=0
-        ball.turn=0
         increasing_power=True
-            
+        return 1
+    elif abs(ball.velocity_x)>0.1 and abs(ball.velocity_y)>0.1:
+        return 0
+    
+        
+
+        
+        
     
     
 
@@ -201,11 +205,11 @@ class cube:
 
 
 level1_map= [
-"XXXXXXXXXXXXX",
-"     H      X",
-"",
-"",
-"",
+"H",
+"S",
+"S",
+"S",
+"S",
 "",
 "",
 "",
@@ -378,6 +382,7 @@ class Level:
                 ball.friction= ball.slowfriction
             else:
                 ball.friction= ball.normalfriction
+                
 
 
 
@@ -386,8 +391,9 @@ class Level:
         for i in range(num):
             self.collision_staticblock(ball_list[i])
             self.collision_dynamicblock(ball_list[i])
-            self.sand_collision(ball_list[i])
+            
             self.hole_collision(ball_list[i])
+        self.sand_collision(ball_list[0])
         self.tiles.draw(self.surface)
         self.interactive_tiles.draw(self.surface)
         self.sand_tiles.draw(self.surface)
@@ -818,178 +824,165 @@ while True:
         whitebuttonlil(d4,font)
         
     if game[0]:
-        if generator:
-            for i in range(0,3):
-                player_number_list=[1,2,3,4]
+        
 
-                player_number_list = random.sample(player_number_list,4)
-
-            for i, ball in enumerate(ball_list):
-                ball.turnnum += player_number_list[i]
-            generator=False
-            
-
-        else:
-            #výpočet síly míčku
-            right_mouse_pressed = pygame.mouse.get_pressed()[2]
-            if right_mouse_pressed:
-                    if increasing_power and not ball1.moving and not ball2.moving and not ball3.moving and not ball4.moving:
-                        current_power += power_increment
-                        if current_power >= max_power:
-                            current_power = max_power
-                            increasing_power = False
-                            
+        #výpočet síly míčku
+        right_mouse_pressed = pygame.mouse.get_pressed()[2]
+        if right_mouse_pressed:
+                if increasing_power and not ball1.moving and not ball2.moving and not ball3.moving and not ball4.moving:
+                    current_power += power_increment
+                    if current_power >= max_power:
+                        current_power = max_power
+                        increasing_power = False
                         
-            elif current_power > min_power:
-                current_power -= power_increment
+                    
+        elif current_power > min_power:
+            current_power -= power_increment
+            increasing_power = True
+            if current_power <= min_power:
                 increasing_power = True
-                if current_power <= min_power:
-                    increasing_power = True
 
-            #jeden míček
-            if game1[0]:
-            #level 
-                screen.fill("chartreuse3")
-                if level1.finished !=True :
-                    level1.run(ball_list)
+        #jeden míček
+        if game1[0]:
+        #level 
+            screen.fill("chartreuse3")
+            if level1.finished !=True :
+                level1.run(ball_list)
+            
+            
+            #míček
+            for i in range(1):
+                if ball_list[i].finish == 0:
+                    border_collision(ball_list[i])
+                    movement(ball_list[i])
+                    shot(ball_list[i])
+                    ball_list[i].draw(screen)
+                
+
+
+        #dva míčky
+        if game2[0]:
+             #level 
+            screen.fill("chartreuse3")
+            if level1.finished !=True :
+                level1.run(ball_list)
+
+            #míček
+            
+            for i in range(2):
+                ballcollision(ball_list[0],ball_list[1])
+                movement(ball_list[i])
+                border_collision(ball_list[i])
                 
                 
-                #míček
-                for i in range(1):
+                if ball_list[i].turn == 1:
+                    
+                    
+                    
+                    
                     if ball_list[i].finish == 0:
-                        border_collision(ball_list[i])
                         movement(ball_list[i])
                         shot(ball_list[i])
-                        ball_list[i].draw(screen)
+                        level1.hole_collision(ball_list[i])
+                        
+                        if ball_list[i].turn==0:
+                            next_index3= (i+1)
+                            print("předáno")
+                            ball_list[next_index3].turn = 1
+                elif ball_list[0].turn + ball_list[1].turn==0:
+                    ball_list[0].turn=1            
+
                     
 
+                if ball_list[i].finish == 0:
+                    ball_list[i].draw(screen)
+                    
+        #tři míčky
+        if game3[0]:
 
-            #dva míčky
-            if game2[0]:
-                 #level 
-                screen.fill("chartreuse3")
-                if level1.finished !=True :
-                    level1.run(ball_list)
-
-                #míček
+             #level 
+            screen.fill("chartreuse3")
+            if level1.finished !=True :
+                level1.run(ball_list)
+            
+            #míček
+            for i in range(3):
+                if ball_list[i].turn == 0 and ball_list[(i + 1) % 3].turn == 0 and ball_list[(i + 2) % 3].turn == 0:
+                    ball_list[i].turn = 1
                 
-                for i in range(2):
-                    ballcollision(ball_list[0],ball_list[1])
+             
+                
+                
+                
+                if ball_list[i].turn==1:
+                    if ball_list[i].finish==0:
+                        shot(ball_list[i])
+                        if (ball_list[i].shot==1 and ball_list[i].moving==False) :
+                            ball_list[i].shot=0
+                            ball_list[i].turn=0
+                            ball_list[(i+2)%3].turn=1
+                    else:
+                        ball_list[i].turn=0
+                        ball_list[(i+2)%3].turn=1
+                
+                if ball_list[i].finish==0:
                     movement(ball_list[i])
+                    ball_list[i].draw(screen)
+
                     border_collision(ball_list[i])
-                    
-                    
-                    if ball_list[i].turn == 1:
-                        
-                        
-                        
-                        
-                        if ball_list[i].finish == 0:
-                            movement(ball_list[i])
-                            shot(ball_list[i])
-                            level1.hole_collision(ball_list[i])
-                            
-                            if ball_list[i].turn==0:
-                                next_index3= (i+1)
-                                print("předáno")
-                                ball_list[next_index3].turn = 1
-                    elif ball_list[0].turn + ball_list[1].turn==0:
-                        ball_list[0].turn=1            
-
-                        
-
-                    if ball_list[i].finish == 0:
-                        ball_list[i].draw(screen)
-                        
-            #tři míčky
-            if game3[0]:
-
-                 #level 
-                screen.fill("chartreuse3")
-                if level1.finished !=True :
-                    level1.run(ball_list)
-                jednou=True
-                #míček
-                for i in range(3):
-                    if ball_list[i].turn == 0 and ball_list[(i + 1) % 3].turn == 0 and ball_list[(i + 2) % 3].turn == 0 and ball_list[i].finish == 1:
-                        ball_list[i].turn = 1
-                    elif ball_list[i].turn == 0 and ball_list[(i + 1) % 3].turn == 1 and ball_list[(i + 2) % 3].turn == 0 and ball_list[(i + 1) % 3].finish == 1:
-                        ball_list[(i + 1) % 3].turn = 0
-                        ball_list[(i + 2) % 3].turn = 1
-                    border_collision(ball_list[i])
-                    movement(ball_list[i])
-                    if ball_list[i].turn == 1:
-                        print(i)
-                        if ball_list[i].finish == 0:
-                            
-                            movement(ball_list[i])
-                            shot(ball_list[i])
-                            level1.hole_collision(ball_list[i])
-                            if ball_list[i].turn==0:
-                                next_index3= (i+1) %3 
-                                ball_list[next_index3].turn = 1
-                                
-
-                        elif ball_list[0].finish == 1 and ball_list[0].turn:
-                            next_index3= (i+1) %3 
-                            ball_list[1].turn = 1
-
-                    if ball_list[i].finish == 0:
-                        ball_list[i].draw(screen)
-                    
-                    
-
-
-
-                        
-            #čtyři míčky
-            if game4[0]:
-                 #level 
-                screen.fill("chartreuse3")
-                if level1.finished !=True :
-                    level1.run(ball_list)
-
-                #míček
+                    if ball_list[i].finish==0 and ball_list[(i+2)%3].finish==0:
+                        ballcollision(ball_list[i],ball_list[(i+2)%3])
                 
 
-                for i in range(4):
-                    ballcollision(ball_list[i],ball_list[(i+1)%4])
-                    ballcollision(ball_list[i],ball_list[(i+2)%4])
-                    ballcollision(ball_list[i],ball_list[(i+3)%4])
+
+
                     
+        #čtyři míčky
+        if game4[0]:
+             #level 
+            screen.fill("chartreuse3")
+            if level1.finished !=True :
+                level1.run(ball_list)
 
-                for i in range(4):
-                    movement(ball_list[i])
-                    border_collision(ball_list[i])
+            #míček
+            
 
-                for i in range(4):
-                    if ball_list[i].turn == 0 and ball_list[(i + 1) % 4].turn == 0 and ball_list[(i + 2) % 4].turn == 0 and ball_list[(i + 3) % 4].turn == 0 and ball_list[i].finish == 1:
-                        ball_list[i].turn = 1
-                    elif ball_list[i].turn == 0 and ball_list[(i + 1) % 4].turn == 1 and ball_list[(i + 2) % 4].turn == 0 and ball_list[(i + 3) % 4].turn == 0 and ball_list[(i + 1) % 4].finish == 1:
-                        ball_list[(i + 1) % 4].turn = 0
-                        ball_list[(i + 2) % 4].turn = 1
-                    
-                    
+            for i in range(4):
+                ballcollision(ball_list[i],ball_list[(i+1)%4])
+                ballcollision(ball_list[i],ball_list[(i+2)%4])
+                ballcollision(ball_list[i],ball_list[(i+3)%4])
+                
 
-                    if ball_list[i].turn == 1:
-                        if ball_list[i].finish == 0:
-                            stoping(ball_list[i])
-                            shot(ball_list[i])
-                            level1.hole_collision(ball_list[i])
-                            if ball_list[i].turn==0:
-                                next_index3= (i+1) %4 
-                                ball_list[next_index3].turn = 1
-                                
+            for i in range(4):
+                movement(ball_list[i])
+                border_collision(ball_list[i])
 
-                        elif ball_list[i].finish == 1 and ball_list[i].turn:
+            for i in range(4):
+                if ball_list[i].turn == 0 and ball_list[(i + 1) % 4].turn == 0 and ball_list[(i + 2) % 4].turn == 0 and ball_list[(i + 3) % 4].turn == 0 and ball_list[i].finish == 1:
+                    ball_list[i].turn = 1
+                elif ball_list[i].turn == 0 and ball_list[(i + 1) % 4].turn == 1 and ball_list[(i + 2) % 4].turn == 0 and ball_list[(i + 3) % 4].turn == 0 and ball_list[(i + 1) % 4].finish == 1:
+                    ball_list[(i + 1) % 4].turn = 0
+                    ball_list[(i + 2) % 4].turn = 1
+                
+                
+
+                if ball_list[i].turn == 1:
+                    if ball_list[i].finish == 0:
+                        stoping(ball_list[i])
+                        shot(ball_list[i])
+                        level1.hole_collision(ball_list[i])
+                        if ball_list[i].turn==0:
                             next_index3= (i+1) %4 
                             ball_list[next_index3].turn = 1
+                            
 
-                    if ball_list[i].finish == 0:
-                        ball_list[i].draw(screen)
+                    elif ball_list[i].finish == 1 and ball_list[i].turn:
+                        next_index3= (i+1) %4 
+                        ball_list[next_index3].turn = 1
 
-    else:
-        generator=True
+                if ball_list[i].finish == 0:
+                    ball_list[i].draw(screen)
+
 
     #nastavení fps       
     clock.tick(fps)
