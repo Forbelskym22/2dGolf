@@ -8,7 +8,7 @@ class ball():
         self.color = color
         self.x= x
         self.y= y
-        self.slowfriction=0.5
+        self.slowfriction=0.90
         self.normalfriction=0.99
         self.friction = 0.99
         self.velocity_x = 0
@@ -375,14 +375,14 @@ class Level:
                 
 
 
-    def sand_collision(self,ball):
-        ball_rect= pygame.Rect(ball.x-ball.radius,ball.y-ball.radius,ball.radius*2,ball.radius*2)
+    def sand_collision(self, ball):
+        ball_rect = pygame.Rect(ball.x - ball.radius, ball.y - ball.radius, ball.radius * 2, ball.radius * 2)
+        ball.friction = ball.normalfriction
+
         for sprite in self.sand_tiles.sprites():
             if sprite.rect.colliderect(ball_rect):
-                ball.friction= ball.slowfriction
-            else:
-                ball.friction= ball.normalfriction
-                
+                ball.friction = ball.slowfriction
+                break
 
 
 
@@ -391,9 +391,9 @@ class Level:
         for i in range(num):
             self.collision_staticblock(ball_list[i])
             self.collision_dynamicblock(ball_list[i])
-            
+            self.sand_collision(ball_list[i])
             self.hole_collision(ball_list[i])
-        self.sand_collision(ball_list[0])
+        
         self.tiles.draw(self.surface)
         self.interactive_tiles.draw(self.surface)
         self.sand_tiles.draw(self.surface)
@@ -887,7 +887,6 @@ while True:
                         
                         if ball_list[i].turn==0:
                             next_index3= (i+1)
-                            print("předáno")
                             ball_list[next_index3].turn = 1
                 elif ball_list[0].turn + ball_list[1].turn==0:
                     ball_list[0].turn=1            
@@ -909,7 +908,6 @@ while True:
             for i in range(3):
                 if ball_list[i].turn == 0 and ball_list[(i + 1) % 3].turn == 0 and ball_list[(i + 2) % 3].turn == 0:
                     ball_list[i].turn = 1
-                
              
                 
                 
