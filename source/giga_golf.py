@@ -26,20 +26,12 @@ class ball():
     def draw(self, screen):
         pygame.draw.circle(screen, self.color, (self.x,self.y), self.radius)
 
-class hole():
-    def __init__(self,x,y):
-        self.color= "black"
-        self.x=x
-        self.y=y
-        self.radius= 12
-        self.tolerance= 6
-    def draw(self, screen):
-        pygame.draw.circle(screen, self.color, (self.x,self.y), self.radius)
 
-ball1 = ball("white",240,200,12,1,0,0)
-ball2 = ball("aqua",200,200,12,0,0,0)
-ball3 = ball("red",280,200,12,0,0,0)
-ball4 = ball("orange",320,200,12,0,0,0)
+
+ball1 = ball("white",350,736,12,1,0,0)
+ball2 = ball("aqua",0,0,12,0,0,0)
+ball3 = ball("red",0,0,12,0,0,0)
+ball4 = ball("orange",0,0,12,0,0,0)
 ball_list= [ball1,ball2,ball3,ball4]
 
 def shot(ball):
@@ -193,19 +185,19 @@ class cube:
 
 
 level1_map= [
-"H",
-"S",
-"S",
-"S",
-"S",
-"",
-"",
-"",
-"",
-"",
-"",
-"",
-"",
+"XXXXXXXXXXXXX",
+"XXXXX H XXXXX",
+"XXXXX   XXXXX",
+"XXXXX   XXXXX",
+"XXXXX   XXXXX",
+"XXXXX   XXXXX",
+"XXXXX   XXXXX",
+"XXXXX   XXXXX",
+"XXXXX   XXXXX",
+"XXXXX   XXXXX",
+"XXXXX   XXXXX",
+"XXXXX   XXXXX", #13
+"XXXXXXXXXXXXX", #12
 ]
 
 level2_map= [
@@ -225,7 +217,7 @@ level2_map= [
 ]
 
 level3_map= [
-"H",
+"     H",
 "",
 "",
 "",
@@ -245,6 +237,27 @@ tile_size=64
 resolution= resolution_x,resolution_y =  832,len(level1_map)*tile_size
 screen = pygame.display.set_mode(resolution)
 
+
+
+
+
+class hole():
+    def __init__(self,x,y):
+        self.color= "black"
+        self.x=x
+        self.y=y
+        self.radius= 12
+        self.tolerance= 6
+    def draw(self, screen):
+        pygame.draw.circle(screen, self.color, (self.x,self.y), self.radius)
+
+class start():
+    def __init__(self,x,y):
+        self.color= "black"
+        self.x=x
+        self.y=y
+    def draw(self, screen):
+        pygame.draw.rect(screen, self.color, (self.x,self.y), self.radius)
 
 
 
@@ -273,11 +286,29 @@ class sand_Tile(pygame.sprite.Sprite):
 
 
 class Level:
-    def __init__(self,level_data,surface,finished):
+    def __init__(self,level_data,surface,finished,ball1_pos,ball2_pos,ball3_pos,ball4_pos):
         
         self.surface=surface
         self.setup_level(level_data)
         self.finished=finished
+
+    #základní souřadnice míčků
+        self.ball1x=ball1_pos[0]
+        self.ball1y=ball1_pos[1]
+        self.ball2x=ball2_pos[0]
+        self.ball2y=ball2_pos[1]
+        self.ball3x=ball3_pos[0]
+        self.ball3y=ball3_pos[1]
+        self.ball4x=ball4_pos[0]
+        self.ball4y=ball4_pos[1]
+
+
+
+
+
+
+
+
     def setup_level(self,layout):
         self.tiles=pygame.sprite.Group()
         self.interactive_tiles=pygame.sprite.Group()
@@ -303,6 +334,10 @@ class Level:
                     x=(col_indx*tile_size)+tile_size/2
                     y=(row_indx*tile_size)+tile_size/2
                     self.normal_hole= hole(x,y)
+                elif coll=="Z":
+                    x=(col_indx*tile_size)+tile_size
+                    y=(row_indx*tile_size)+tile_size
+
 
     def hole_collision(self,ball):
         diagonal=(ball.x-self.normal_hole.x)**2+(ball.y-self.normal_hole.y)**2
@@ -394,9 +429,9 @@ class Level:
         
 #---- LEVELS
 
-level1= Level(level1_map,screen,False)
-level2= Level(level2_map,screen,True)
-level3= Level(level3_map,screen,True)
+level1= Level(level1_map,screen,False,(350,736),(375,736),(400,736),(425,736))
+level2= Level(level2_map,screen,False,(44,736),(375,736),(400,736),(425,736))
+level3= Level(level3_map,screen,False,(440,736),(375,736),(400,736),(425,736))
 level_list= [level1,level2,level3]
 
 #---- CUBE
@@ -858,16 +893,23 @@ while True:
                                 for i in range(1):
                                     ball_list[i].finish=0
                                 ball1.turn=1
-                                ball1.x=400
-                                ball1.y=400
-                        ball_list[i].finish =0
+                                ball_list[i].finish =0
+                                if level_number <= len(level_list)-1:
+                                    ball1.x= level_list[level_number].ball1x
+                                    ball1.y= level_list[level_number].ball1y
 
 
                 if level_number> len(level_list)-1:
-                            pass
+                            tabulka1[0]=True
+                            game1[0]=False
                 
                 else:
                     level_list[level_number].run(ball_list)
+
+            
+
+                    
+
             else:
                 timer+=1
                 
