@@ -29,9 +29,9 @@ class ball():
 
 
 ball1 = ball("white",350,736,12,1,0,0)
-ball2 = ball("aqua",0,0,12,0,0,0)
-ball3 = ball("red",0,0,12,0,0,0)
-ball4 = ball("orange",0,0,12,0,0,0)
+ball2 = ball("aqua",375,736,12,0,0,0)
+ball3 = ball("red",400,736,12,0,0,0)
+ball4 = ball("orange",425,736,12,0,0,0)
 ball_list= [ball1,ball2,ball3,ball4]
 
 def shot(ball):
@@ -201,36 +201,39 @@ level1_map= [
 ]
 
 level2_map= [
-"H",
-"",
-"",
-"",
-"",
-"",
-"",
-"",
-"",
-"",
-"",
-"",
-"",
+"XXXXXXXXXXXXX",
+"XX   XXX H XX",
+"XX   XXX   XX",
+"XXOOOXXX   XX",
+"XX   XXX   XX",
+"XX   XXX   XX",
+"XX   XXX   XX",
+"XX   XXX   XX",
+"XX   XXX   XX",
+"XX   XXX   XX",
+"XXS S S S SXX",
+"XX S S S S XX",
+"XXXXXXXXXXXXXX",
 ]
 
+
 level3_map= [
-"     H",
-"",
-"",
-"",
-"",
-"",
-"X",
-"",
-"",
-"",
-"",
-"",
-"",
+"XXXXXXXXXXXXX",
+"X           X",
+"XOOO   OOO  X",
+"X           X",
+"X   OOO   OOX",
+"XOOO   OOO  X",
+"X   OOO   OOX",
+"X           X",
+"X           X",
+"X   OOO  XXXX",    
+"X         SSX",
+"X         SHX",
+"XXXXXXXXXXXXX",
 ]
+
+
 
 
 tile_size=64
@@ -344,7 +347,6 @@ class Level:
 
         if diagonal <= ((self.normal_hole.radius-self.normal_hole.tolerance)+(ball.radius-self.normal_hole.tolerance))**2:
             ball.finish=1
-            ball.turn=0
             ball.velocity_x=0
             ball.velocity_y=0
             ball.moving=False
@@ -430,8 +432,8 @@ class Level:
 #---- LEVELS
 
 level1= Level(level1_map,screen,False,(350,736),(375,736),(400,736),(425,736))
-level2= Level(level2_map,screen,False,(44,736),(375,736),(400,736),(425,736))
-level3= Level(level3_map,screen,False,(440,736),(375,736),(400,736),(425,736))
+level2= Level(level2_map,screen,False,(160,96),(185,96),(210,96),(235,96))
+level3= Level(level3_map,screen,False,(600,96),(640,96),(680,96),(720,96))
 level_list= [level1,level2,level3]
 
 #---- CUBE
@@ -876,7 +878,14 @@ while True:
             if timer>5:
                 screen.fill("chartreuse3")
                 
+                if level_number> len(level_list)-1:
+                            tabulka1[0]=True
+                            game1[0]=False
                 
+                else:
+                    level_list[level_number].run(ball_list)
+
+
                 #míček
                 for i in range(1):
                     #střídání levelů
@@ -899,12 +908,7 @@ while True:
                                     ball1.y= level_list[level_number].ball1y
 
 
-                if level_number> len(level_list)-1:
-                            tabulka1[0]=True
-                            game1[0]=False
                 
-                else:
-                    level_list[level_number].run(ball_list)
 
             
 
@@ -924,6 +928,15 @@ while True:
 
             #míček
             
+            if level_number> len(level_list)-1:
+                            tabulka2[0]=True
+                            game2[0]=False
+    
+            else:
+                level_list[level_number].run(ball_list)
+           
+           
+           
             for i in range(2): 
                 if ball_list[i].turn == 0 and ball_list[(i + 1) % 2].turn == 0:
                     ball_list[i].turn = 1
@@ -946,13 +959,40 @@ while True:
                     if ball_list[i].finish==0 and ball_list[(i+1)%2].finish==0:
                         ballcollision(ball_list[i],ball_list[(i+1)%2])
                     
+            if (ball1.finish + ball2.finish)==2:
+                level_list[level_number].finished=True
+                if level_list[level_number].finished:
+                        
+                        level_number+=1
+                        for i in range(2):
+                            ball_list[(i+1)%2].finish=0
+                        ball1.turn=1
+                        if level_number <= len(level_list)-1:
+                            ball1.x= level_list[level_number].ball1x
+                            ball1.y= level_list[level_number].ball1y
+                            ball2.x= level_list[level_number].ball2x
+                            ball2.y= level_list[level_number].ball2y
+
+
+
+            
+            
+
+
+
+
+
         #tři míčky
         if game3[0]:
 
              #level 
             screen.fill("chartreuse3")
-            if level1.finished !=True :
-                level1.run(ball_list)
+            if level_number> len(level_list)-1:
+                            tabulka3[0]=True
+                            game3[0]=False
+    
+            else:
+                level_list[level_number].run(ball_list)
             
             #míček
             for i in range(3):
@@ -981,6 +1021,21 @@ while True:
                     if ball_list[i].finish==0 and ball_list[(i+1)%3].finish==0:
                         ballcollision(ball_list[i],ball_list[(i+1)%3])
                 
+            if (ball1.finish + ball2.finish + ball3.finish)==3:
+                level_list[level_number].finished=True
+                if level_list[level_number].finished:
+                        level_number+=1
+                        for i in range(3):
+                            ball_list[(i+1)%3].finish=0
+                        ball1.turn=1
+                        if level_number <= len(level_list)-1:
+                            ball1.x= level_list[level_number].ball1x
+                            ball1.y= level_list[level_number].ball1y
+                            ball2.x= level_list[level_number].ball2x
+                            ball2.y= level_list[level_number].ball2y
+                            ball3.x= level_list[level_number].ball3x
+                            ball3.y= level_list[level_number].ball3y
+
 
 
 
@@ -989,12 +1044,18 @@ while True:
         if game4[0]:
              #level 
             screen.fill("chartreuse3")
-            if level1.finished !=True :
-                level1.run(ball_list)
+            if level_number> len(level_list)-1:
+                            tabulka2[0]=True
+                            game2[0]=False
+    
+            else:
+                level_list[level_number].run(ball_list)
 
-            #míček
-            
 
+
+
+
+            #míčeky
             for i in range(4):
                 
                 if ball_list[i].turn==1:
@@ -1004,18 +1065,39 @@ while True:
                             ball_list[i].shot=0
                             ball_list[i].turn=0
                             ball_list[(i+1)%4].turn=1
+                            
                     else:
                         ball_list[i].turn=0
                         ball_list[(i+1)%4].turn=1
+                        print("snaha o předání")
                 
                 if ball_list[i].finish==0:
                     movement(ball_list[i])
                     ball_list[i].draw(screen)
-
                     border_collision(ball_list[i])
                     if ball_list[i].finish==0 and ball_list[(i+1)%4].finish==0:
                         ballcollision(ball_list[i],ball_list[(i+1)%4])
-                
+                        ballcollision(ball_list[1],ball_list[3])
+                        ballcollision(ball_list[2],ball_list[0])
+            
+            if (ball1.finish + ball2.finish + ball3.finish + ball4.finish)==4:
+                level_list[level_number].finished=True
+                if level_list[level_number].finished:
+                        level_number+=1
+                        for i in range(4):
+                            ball_list[(i+1)%4].finish=0
+                        ball1.turn=1
+                        if level_number <= len(level_list)-1:
+                            ball1.x= level_list[level_number].ball1x
+                            ball1.y= level_list[level_number].ball1y
+                            ball2.x= level_list[level_number].ball2x
+                            ball2.y= level_list[level_number].ball2y
+                            ball3.x= level_list[level_number].ball3x
+                            ball3.y= level_list[level_number].ball3y
+                            ball4.x= level_list[level_number].ball4x
+                            ball4.y= level_list[level_number].ball4y
+
+
 
 
     #nastavení fps       
