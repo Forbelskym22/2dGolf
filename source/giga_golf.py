@@ -15,6 +15,8 @@ class ball():
         self.velocity_y = 0
         self.moving = False
         self.shots = 0
+        self.destroyed=0
+        self.placement=0
         self.diameter_cur=100
         self.hitbox=False
         self.collision_tolerance=10
@@ -33,6 +35,8 @@ ball2 = ball("aqua",375,736,12,0,0,0)
 ball3 = ball("red",400,736,12,0,0,0)
 ball4 = ball("orange",425,736,12,0,0,0)
 ball_list= [ball1,ball2,ball3,ball4]
+ball_shots= [ball1.shots,ball2.shots,ball3.shots,ball4.shots]
+ball_placement= [ball1.placement,ball2.placement,ball3.placement,ball4.placement]
 
 def shot(ball):
     ball_angle = math.atan2(pygame.mouse.get_pos()[1]-ball.y, pygame.mouse.get_pos()[0]-ball.x)
@@ -377,7 +381,9 @@ class Level:
         ball_rect= pygame.Rect(ball.x-ball.radius,ball.y-ball.radius,ball.radius*2,ball.radius*2)
         for sprite in self.interactive_tiles.sprites():
             if sprite.rect.colliderect(ball_rect):
-                
+                ball.destroyed+=1
+
+
                 if abs(sprite.rect.left - ball_rect.right)<ball.collision_tolerance :
                     ball.x=sprite.rect.left-ball.radius
                     ball.velocity_x*=-1
@@ -452,6 +458,7 @@ cube12= cube(300,50,"Black",30,20)
 
 #---- FONTS
 font = pygame.font.SysFont('',40,italic=False,bold=False)
+font1 = pygame.font.SysFont('',30,italic=False,bold=False)
 font2 = pygame.font.SysFont('',100,italic=False,bold=True)
 font3 = pygame.font.SysFont('',70, italic = False, bold = False)
 #---- MAIN BUTTONS
@@ -487,32 +494,29 @@ player2table = button((resolution_x/2)-400,(resolution_y/2)-20,160,40,"PLAYER 2"
 player3table = button((resolution_x/2)-400,(resolution_y/2)+140,160,40,"PLAYER 3","black")
 player4table = button((resolution_x/2)-400,(resolution_y/2)+300,160,40,"PLAYER 4","black")
 #---- TABULKA INFO
-timeinfo = button((resolution_x/2)-210,(resolution_y/2)-280,80,40,"TIME","black")
-bumpinfo = button((resolution_x/2)-50,(resolution_y/2)-280,80,40,"BUMP","black")
-wininfo = button((resolution_x/2)+110,(resolution_y/2)-280,80,40,"WIN","black")
-totalinfo = button((resolution_x/2)+270,(resolution_y/2)-280,80,40,"TOTAL","black")
-#---- TABULKA INFO INSIDE 1
-a1 = button((resolution_x/2)-210,(resolution_y/2)-180,80,40,"RIGA","black")
-a2 = button((resolution_x/2)-210,(resolution_y/2)-20,80,40,"RIGA","black")
-a3 = button((resolution_x/2)-210,(resolution_y/2)+140,80,40,"RIGA","black")
-a4 = button((resolution_x/2)-210,(resolution_y/2)+300,80,40,"RIGA","black")
-#---- TABULKA INFO INSIDE 2
-b1 = button((resolution_x/2)-50,(resolution_y/2)-180,80,40,"RIGA","black")
-b2 = button((resolution_x/2)-50,(resolution_y/2)-20,80,40,"RIGA","black")
-b3 = button((resolution_x/2)-50,(resolution_y/2)+140,80,40,"RIGA","black")
-b4 = button((resolution_x/2)-50,(resolution_y/2)+300,80,40,"RIGA","black")
-#---- TABULKA INFO INSIDE 3
-c1 = button((resolution_x/2)+110,(resolution_y/2)-180,80,40,"RIGA","black")
-c2 = button((resolution_x/2)+110,(resolution_y/2)-20,80,40,"RIGA","black")
-c3 = button((resolution_x/2)+110,(resolution_y/2)+140,80,40,"RIGA","black")
-c4 = button((resolution_x/2)+110,(resolution_y/2)+300,80,40,"RIGA","black")
-#---- TABULKA INFO INSIDE 3
-d1 = button((resolution_x/2)+270,(resolution_y/2)-180,80,40,"RIGA","black")
-d2 = button((resolution_x/2)+270,(resolution_y/2)-20,80,40,"RIGA","black")
-d3 = button((resolution_x/2)+270,(resolution_y/2)+140,80,40,"RIGA","black")
-d4 = button((resolution_x/2)+270,(resolution_y/2)+300,80,40,"RIGA","black")
+timeinfo = button((resolution_x/2)-210,(resolution_y/2)-280,80,40,"SHOTS","black")
+bumpinfo = button((resolution_x/2)-25,(resolution_y/2)-280,80,40,"OBJECTS DESTROYED","black")
+wininfo = button((resolution_x/2)+230,(resolution_y/2)-280,80,40,"PLACEMENT","black")
 
-fps=60
+#---- TABULKA INFO INSIDE 1
+a1 = button((resolution_x/2)-210,(resolution_y/2)-180,80,40,str(ball1.shots),"black")
+a2 = button((resolution_x/2)-210,(resolution_y/2)-20,80,40,str(ball2.shots),"black")
+a3 = button((resolution_x/2)-210,(resolution_y/2)+140,80,40,str(ball3.shots),"black")
+a4 = button((resolution_x/2)-210,(resolution_y/2)+300,80,40,str(ball4.shots),"black")
+#---- TABULKA INFO INSIDE 2
+b1 = button((resolution_x/2)-25,(resolution_y/2)-180,80,40,str(ball1.destroyed),"black")
+b2 = button((resolution_x/2)-25,(resolution_y/2)-20,80,40,str(ball2.destroyed),"black")
+b3 = button((resolution_x/2)-25,(resolution_y/2)+140,80,40,str(ball3.destroyed),"black")
+b4 = button((resolution_x/2)-25,(resolution_y/2)+300,80,40,str(ball4.destroyed),"black")
+#---- TABULKA INFO INSIDE 3
+c1 = button((resolution_x/2)+230,(resolution_y/2)-180,80,40,str(ball1.placement),"black")
+c2 = button((resolution_x/2)+230,(resolution_y/2)-20,80,40,str(ball2.placement),"black")
+c3 = button((resolution_x/2)+230,(resolution_y/2)+140,80,40,str(ball3.placement),"black")
+c4 = button((resolution_x/2)+230,(resolution_y/2)+300,80,40,str(ball4.placement),"black")
+#---- TABULKA INFO INSIDE 3
+
+
+fps=600
 clock=pygame.time.Clock()
 min_power = 1
 max_power = 10
@@ -753,6 +757,19 @@ while True:
         
         
     if tabulka1[0]:
+        a1 = button((resolution_x/2)-210,(resolution_y/2)-180,80,40,str(ball1.shots),"black")
+        a2 = button((resolution_x/2)-210,(resolution_y/2)-20,80,40,str(ball2.shots),"black")
+        a3 = button((resolution_x/2)-210,(resolution_y/2)+140,80,40,str(ball3.shots),"black")
+        a4 = button((resolution_x/2)-210,(resolution_y/2)+300,80,40,str(ball4.shots),"black")
+
+        b1 = button((resolution_x/2)-25,(resolution_y/2)-180,80,40,str(ball1.destroyed),"black")
+        b2 = button((resolution_x/2)-25,(resolution_y/2)-20,80,40,str(ball2.destroyed),"black")
+        b3 = button((resolution_x/2)-25,(resolution_y/2)+140,80,40,str(ball3.destroyed),"black")
+        b4 = button((resolution_x/2)-25,(resolution_y/2)+300,80,40,str(ball4.destroyed),"black")
+
+        
+
+
         screen.fill("white")
         whitebutton(capital3,font2)
         greybutton(lineY1,font)
@@ -761,17 +778,32 @@ while True:
         greybutton(lineX3,font)
         greybutton(lineX4,font)
         whitebuttonlil(player1table,font)
-        whitebuttonlil(timeinfo,font)
-        whitebuttonlil(bumpinfo,font)
-        whitebuttonlil(wininfo,font)
-        whitebuttonlil(totalinfo,font)
+        whitebuttonlil(timeinfo,font1)
+        whitebuttonlil(bumpinfo,font1)
+        whitebuttonlil(wininfo,font1)
         whitebuttonlil(a1,font)
         whitebuttonlil(b1,font)
         whitebuttonlil(c1,font)
-        whitebuttonlil(d1,font)
     
     if tabulka2[0]:
+        a1 = button((resolution_x/2)-210,(resolution_y/2)-180,80,40,str(ball1.shots),"black")
+        a2 = button((resolution_x/2)-210,(resolution_y/2)-20,80,40,str(ball2.shots),"black")
+        a3 = button((resolution_x/2)-210,(resolution_y/2)+140,80,40,str(ball3.shots),"black")
+        a4 = button((resolution_x/2)-210,(resolution_y/2)+300,80,40,str(ball4.shots),"black")
+
+        b1 = button((resolution_x/2)-25,(resolution_y/2)-180,80,40,str(ball1.destroyed),"black")
+        b2 = button((resolution_x/2)-25,(resolution_y/2)-20,80,40,str(ball2.destroyed),"black")
+        b3 = button((resolution_x/2)-25,(resolution_y/2)+140,80,40,str(ball3.destroyed),"black")
+        b4 = button((resolution_x/2)-25,(resolution_y/2)+300,80,40,str(ball4.destroyed),"black")
+
+        c1 = button((resolution_x/2)+230,(resolution_y/2)-180,80,40,str(ball1.placement),"black")
+        c2 = button((resolution_x/2)+230,(resolution_y/2)-20,80,40,str(ball2.placement),"black")
+        c3 = button((resolution_x/2)+230,(resolution_y/2)+140,80,40,str(ball3.placement),"black")
+        c4 = button((resolution_x/2)+230,(resolution_y/2)+300,80,40,str(ball4.placement),"black")
+        
+        
         screen.fill("white")
+
         whitebutton(capital3,font2)
         greybutton(lineY1,font)
         greybutton(lineX1,font)
@@ -780,20 +812,33 @@ while True:
         greybutton(lineX4,font)
         whitebuttonlil(player1table,font)
         whitebuttonlil(player2table,font)
-        whitebuttonlil(timeinfo,font)
-        whitebuttonlil(bumpinfo,font)
-        whitebuttonlil(wininfo,font)
-        whitebuttonlil(totalinfo,font)
+        whitebuttonlil(timeinfo,font1)
+        whitebuttonlil(bumpinfo,font1)
+        whitebuttonlil(wininfo,font1)
         whitebuttonlil(a1,font)
         whitebuttonlil(a2,font)
         whitebuttonlil(b1,font)
         whitebuttonlil(b2,font)
         whitebuttonlil(c1,font)
         whitebuttonlil(c2,font)
-        whitebuttonlil(d1,font)
-        whitebuttonlil(d2,font)
+
     
     if tabulka3[0]:
+        a1 = button((resolution_x/2)-210,(resolution_y/2)-180,80,40,str(ball1.shots),"black")
+        a2 = button((resolution_x/2)-210,(resolution_y/2)-20,80,40,str(ball2.shots),"black")
+        a3 = button((resolution_x/2)-210,(resolution_y/2)+140,80,40,str(ball3.shots),"black")
+        a4 = button((resolution_x/2)-210,(resolution_y/2)+300,80,40,str(ball4.shots),"black")
+
+        b1 = button((resolution_x/2)-25,(resolution_y/2)-180,80,40,str(ball1.destroyed),"black")
+        b2 = button((resolution_x/2)-25,(resolution_y/2)-20,80,40,str(ball2.destroyed),"black")
+        b3 = button((resolution_x/2)-25,(resolution_y/2)+140,80,40,str(ball3.destroyed),"black")
+        b4 = button((resolution_x/2)-25,(resolution_y/2)+300,80,40,str(ball4.destroyed),"black")
+
+        c1 = button((resolution_x/2)+230,(resolution_y/2)-180,80,40,str(ball1.placement),"black")
+        c2 = button((resolution_x/2)+230,(resolution_y/2)-20,80,40,str(ball2.placement),"black")
+        c3 = button((resolution_x/2)+230,(resolution_y/2)+140,80,40,str(ball3.placement),"black")
+        c4 = button((resolution_x/2)+230,(resolution_y/2)+300,80,40,str(ball4.placement),"black")
+
         screen.fill("white")
         whitebutton(capital3,font2)
         greybutton(lineY1,font)
@@ -804,10 +849,9 @@ while True:
         whitebuttonlil(player1table,font)
         whitebuttonlil(player2table,font)
         whitebuttonlil(player3table,font)
-        whitebuttonlil(timeinfo,font)
-        whitebuttonlil(bumpinfo,font)
-        whitebuttonlil(wininfo,font)
-        whitebuttonlil(totalinfo,font)
+        whitebuttonlil(timeinfo,font1)
+        whitebuttonlil(bumpinfo,font1)
+        whitebuttonlil(wininfo,font1)
         whitebuttonlil(a1,font)
         whitebuttonlil(a2,font)
         whitebuttonlil(a3,font)
@@ -817,11 +861,23 @@ while True:
         whitebuttonlil(c1,font)
         whitebuttonlil(c2,font)
         whitebuttonlil(c3,font)
-        whitebuttonlil(d1,font)
-        whitebuttonlil(d2,font)
-        whitebuttonlil(d3,font)
+
         
     if tabulka4[0]:
+        a1 = button((resolution_x/2)-210,(resolution_y/2)-180,80,40,str(ball1.shots),"black")
+        a2 = button((resolution_x/2)-210,(resolution_y/2)-20,80,40,str(ball2.shots),"black")
+        a3 = button((resolution_x/2)-210,(resolution_y/2)+140,80,40,str(ball3.shots),"black")
+        a4 = button((resolution_x/2)-210,(resolution_y/2)+300,80,40,str(ball4.shots),"black")
+
+        b1 = button((resolution_x/2)-25,(resolution_y/2)-180,80,40,str(ball1.destroyed),"black")
+        b2 = button((resolution_x/2)-25,(resolution_y/2)-20,80,40,str(ball2.destroyed),"black")
+        b3 = button((resolution_x/2)-25,(resolution_y/2)+140,80,40,str(ball3.destroyed),"black")
+        b4 = button((resolution_x/2)-25,(resolution_y/2)+300,80,40,str(ball4.destroyed),"black")
+
+        c1 = button((resolution_x/2)+230,(resolution_y/2)-180,80,40,str(ball1.placement),"black")
+        c2 = button((resolution_x/2)+230,(resolution_y/2)-20,80,40,str(ball2.placement),"black")
+        c3 = button((resolution_x/2)+230,(resolution_y/2)+140,80,40,str(ball3.placement),"black")
+        c4 = button((resolution_x/2)+230,(resolution_y/2)+300,80,40,str(ball4.placement),"black")
         screen.fill("white")
         whitebutton(capital3,font2)
         greybutton(lineY1,font)
@@ -833,10 +889,9 @@ while True:
         whitebuttonlil(player2table,font)
         whitebuttonlil(player3table,font)
         whitebuttonlil(player4table,font)
-        whitebuttonlil(timeinfo,font)
-        whitebuttonlil(bumpinfo,font)
-        whitebuttonlil(wininfo,font)
-        whitebuttonlil(totalinfo,font)
+        whitebuttonlil(timeinfo,font1)
+        whitebuttonlil(bumpinfo,font1)
+        whitebuttonlil(wininfo,font1)
         whitebuttonlil(a1,font)
         whitebuttonlil(a2,font)
         whitebuttonlil(a3,font)
@@ -849,10 +904,7 @@ while True:
         whitebuttonlil(c2,font)
         whitebuttonlil(c3,font)
         whitebuttonlil(c4,font)
-        whitebuttonlil(d1,font)
-        whitebuttonlil(d2,font)
-        whitebuttonlil(d3,font)
-        whitebuttonlil(d4,font)
+
         
     if game[0]:
         
@@ -935,8 +987,16 @@ while True:
                 #míček
                 
                 if level_number> len(level_list)-1:
-                                tabulka2[0]=True
-                                game2[0]=False
+                            if ball1.shots>ball2.shots:
+                                ball1.placement="2."
+                                ball2.placement="1."
+                            else:
+                                ball1.placement="1."
+                                ball2.placement="2."
+                                
+                                
+                            tabulka2[0]=True
+                            game2[0]=False
         
                 else:
                     level_list[level_number].run(ball_list)
@@ -1000,8 +1060,37 @@ while True:
                 #level 
                 screen.fill("chartreuse3")
                 if level_number> len(level_list)-1:
-                                tabulka3[0]=True
-                                game3[0]=False
+                    if ball3.shots > ball2.shots > ball1.shots:
+                        ball3.placement = "3."
+                        ball2.placement = "2."
+                        ball1.placement = "1."
+                    elif ball3.shots > ball1.shots > ball2.shots:
+                        ball3.placement = "3."
+                        ball2.placement = "1."
+                        ball1.placement = "2."
+                    elif ball2.shots > ball3.shots > ball1.shots:
+                        ball3.placement = "1."
+                        ball2.placement = "3."
+                        ball1.placement = "2."
+                    elif ball2.shots > ball1.shots > ball3.shots:
+                        ball3.placement = "1."
+                        ball2.placement = "3."
+                        ball1.placement = "2."
+                        
+
+                    elif ball1.shots > ball3.shots > ball2.shots:
+                        ball1.placement = "3."
+                        ball2.placement = "1."
+                        ball3.placement = "2."
+                        
+                    elif ball1.shots > ball2.shots > ball3.shots:
+                        ball1.placement = "3."
+                        ball2.placement = "2."
+                        ball3.placement = "1."
+                
+        
+                    tabulka3[0]=True
+                    game3[0]=False
         
                 else:
                     level_list[level_number].run(ball_list)
@@ -1059,8 +1148,207 @@ while True:
                 #level 
                 screen.fill("chartreuse3")
                 if level_number> len(level_list)-1:
-                                tabulka2[0]=True
-                                game2[0]=False
+                    if ball4.shots > ball3.shots > ball2.shots > ball1.shots:
+                        ball4.placement = "4."
+                        ball3.placement = "3."
+                        ball2.placement = "2."
+                        ball1.placement = "1."  
+                        tabulka4[0]=True
+                        game4[0]=False
+                        
+                                                      
+                    elif ball4.shots > ball3.shots > ball1.shots > ball2.shots:
+                        ball4.placement = "4."
+                        ball3.placement = "3."
+                        ball2.placement = "1." 
+                        ball1.placement = "2."
+                        tabulka4[0]=True
+                        game4[0]=False
+
+                    elif ball4.shots > ball2.shots > ball3.shots > ball1.shots:
+                        ball4.placement = "4."
+                        ball3.placement = "2."
+                        ball2.placement = "3."
+                        ball1.placement = "1." 
+                        tabulka4[0]=True
+                        game4[0]=False
+
+                    elif ball4.shots > ball2.shots > ball1.shots > ball3.shots:
+                        ball4.placement = "4."
+                        ball3.placement = "1." 
+                        ball2.placement = "3."
+                        ball1.placement = "1." 
+                        tabulka4[0]=True
+                        game4[0]=False
+
+                    elif ball4.shots > ball1.shots > ball2.shots > ball3.shots:
+                        ball4.placement = "4."
+                        ball3.placement = "1." 
+                        ball2.placement = "2."
+                        ball1.placement = "3."
+                        tabulka4[0]=True
+                        game4[0]=False
+
+                    elif ball4.shots > ball1.shots > ball3.shots > ball2.shots:
+                        ball4.placement = "4."
+                        ball3.placement = "2."
+                        ball2.placement = "1." 
+                        ball1.placement = "3."
+                        tabulka4[0]=True
+                        game4[0]=False                        
+
+#---------------------------------------------------------------------------------
+                    elif ball3.shots > ball4.shots > ball2.shots > ball1.shots :
+                        ball4.placement = "3."
+                        ball3.placement = "4."
+                        ball2.placement = "2." 
+                        ball1.placement = "1."
+                        tabulka4[0]=True
+                        game4[0]=False                         
+
+                    elif ball3.shots > ball4.shots > ball1.shots > ball2.shots :
+                        ball4.placement = "3."
+                        ball3.placement = "4."
+                        ball2.placement = "1." 
+                        ball1.placement = "2."
+                        tabulka4[0]=True
+                        game4[0]=False                        
+                    
+                    elif ball3.shots > ball2.shots > ball4.shots > ball1.shots :
+                        ball4.placement = "2."
+                        ball3.placement = "4."
+                        ball2.placement = "3."
+                        ball1.placement = "1." 
+                        tabulka4[0]=True
+                        game4[0]=False                        
+                    
+                    elif ball3.shots > ball2.shots > ball1.shots > ball4.shots :
+                        ball4.placement = "1." 
+                        ball3.placement = "4."
+                        ball2.placement = "3." 
+                        ball1.placement = "2."
+                        tabulka4[0]=True
+                        game4[0]=False                        
+
+                    elif ball3.shots > ball1.shots > ball4.shots > ball2.shots :
+                        ball4.placement = "2."
+                        ball3.placement = "4."
+                        ball2.placement = "1."  
+                        ball1.placement = "3."
+                        tabulka4[0]=True
+                        game4[0]=False                         
+
+                    elif ball3.shots > ball1.shots > ball2.shots > ball4.shots :
+                        ball4.placement = "1." 
+                        ball3.placement = "4."
+                        ball2.placement = "2." 
+                        ball1.placement = "3."
+                        tabulka4[0]=True
+                        game4[0]=False                        
+                    
+#-------------------------------------------------------------------------------------
+                    elif ball2.shots > ball4.shots > ball3.shots > ball1.shots:
+                        ball4.placement = "3."
+                        ball3.placement = "2." 
+                        ball2.placement = "4." 
+                        ball1.placement = "1." 
+                        tabulka4[0]=True
+                        game4[0]=False                        
+                    elif ball2.shots > ball4.shots > ball1.shots > ball3.shots:
+                        ball4.placement = "3."
+                        ball3.placement = "1." 
+                        ball2.placement = "4."
+                        ball1.placement = "2." 
+                        tabulka4[0]=True
+                        game4[0]=False                        
+                    elif ball2.shots > ball3.shots > ball4.shots > ball1.shots:
+                        ball4.placement = "2." 
+                        ball3.placement = "3."
+                        ball2.placement = "4."
+                        ball1.placement = "1." 
+                        tabulka4[0]=True
+                        game4[0]=False                        
+                    elif ball2.shots > ball3.shots > ball1.shots > ball4.shots:
+                        ball4.placement = "1." 
+                        ball3.placement = "3."
+                        ball2.placement = "4."
+                        ball1.placement = "2." 
+                        tabulka4[0]=True
+                        game4[0]=False                        
+                    elif ball2.shots > ball1.shots > ball3.shots > ball4.shots:
+                        ball4.placement = "1." 
+                        ball3.placement = "2." 
+                        ball2.placement = "4."
+                        ball1.placement = "3."
+                        tabulka4[0]=True
+                        game4[0]=False                        
+                    elif ball2.shots > ball1.shots > ball4.shots > ball3.shots:
+                        ball4.placement = "2."  
+                        ball3.placement = "1." 
+                        ball2.placement = "4."
+                        ball1.placement = "3."
+                        tabulka4[0]=True
+                        game4[0]=False                    
+
+
+
+
+
+
+
+
+
+#------------------------------------------------------------------------------
+
+                    elif ball1.shots > ball2.shots > ball3.shots > ball4.shots:
+                        ball4.placement = "1." 
+                        ball3.placement = "2." 
+                        ball2.placement = "3." 
+                        ball1.placement = "4."
+                        tabulka4[0]=True
+                        game4[0]=False
+
+                    elif ball1.shots > ball2.shots > ball4.shots > ball3.shots:
+                        ball4.placement = "2." 
+                        ball3.placement = "1."
+                        ball2.placement = "3."
+                        ball1.placement = "4."
+                        tabulka4[0]=True
+                        game4[0]=False
+
+                    elif ball1.shots > ball3.shots > ball4.shots > ball2.shots:
+                        ball4.placement = "2." 
+                        ball3.placement = "3."
+                        ball2.placement = "1."
+                        ball1.placement = "4."
+
+                        tabulka4[0]=True
+                        game4[0]=False
+                    elif ball1.shots > ball3.shots > ball2.shots > ball4.shots:
+                        ball4.placement = "1." 
+                        ball3.placement = "3."
+                        ball2.placement = "2." 
+                        ball1.placement = "4."
+                        tabulka4[0]=True
+                        game4[0]=False
+                    elif ball1.shots > ball4.shots > ball3.shots > ball2.shots:
+                        ball4.placement = "3."
+                        ball3.placement = "2." 
+                        ball2.placement = "1." 
+                        ball1.placement = "4."
+                        tabulka4[0]=True
+                        game4[0]=False
+                    elif ball1.shots > ball4.shots > ball2.shots > ball3.shots:
+                        ball4.placement = "3."
+                        ball3.placement = "1."
+                        ball2.placement = "2." 
+                        ball1.placement = "4."
+                        tabulka4[0]=True
+                        game4[0]=False
+
+
+                                
+                    
         
                 else:
                     level_list[level_number].run(ball_list)
@@ -1083,7 +1371,6 @@ while True:
                         else:
                             ball_list[i].turn=0
                             ball_list[(i+1)%4].turn=1
-                            print("snaha o předání")
                     
                     if ball_list[i].finish==0:
                         movement(ball_list[i])
@@ -1112,7 +1399,6 @@ while True:
                                 ball4.y= level_list[level_number].ball4y
             else:
                 timer+=1
-
     #nastavení fps       
     clock.tick(fps)
     #vypnutí okna
@@ -1122,4 +1408,3 @@ while True:
             sys.exit()
     
     pygame.display.update()
-
