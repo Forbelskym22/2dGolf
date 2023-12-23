@@ -926,58 +926,65 @@ while True:
 
         #dva míčky
         if game2[0]:
-             #level 
-            screen.fill("chartreuse3")
-            if level1.finished !=True :
-                level1.run(ball_list)
+            if timer>5:
+                #level 
+                screen.fill("chartreuse3")
+                if level1.finished !=True :
+                    level1.run(ball_list)
 
-            #míček
-            
-            if level_number> len(level_list)-1:
-                            tabulka2[0]=True
-                            game2[0]=False
-    
-            else:
-                level_list[level_number].run(ball_list)
-           
-           
-           
-            for i in range(2): 
-                if ball_list[i].turn == 0 and ball_list[(i + 1) % 2].turn == 0:
-                    ball_list[i].turn = 1
-
-                if ball_list[i].turn==1:
-                    if ball_list[i].finish==0:
-                        shot(ball_list[i])
-                        if (ball_list[i].shot==1 and ball_list[i].moving==False) :
-                            ball_list[i].shot=0
-                            ball_list[i].turn=0
-                            ball_list[(i+1)%2].turn=1
-                    else:
-                        ball_list[(i+1)%2].turn=1
+                #míček
                 
-                if ball_list[i].finish==0:
-                    movement(ball_list[i])
-                    ball_list[i].draw(screen)
+                if level_number> len(level_list)-1:
+                                tabulka2[0]=True
+                                game2[0]=False
+        
+                else:
+                    level_list[level_number].run(ball_list)
+            
+            
+            
+                for i in range(2): 
+                    if ball_list[i].turn == 0 and ball_list[(i + 1) % 2].turn == 0:
+                        ball_list[i].turn = 1
 
-                    border_collision(ball_list[i])
-                    if ball_list[i].finish==0 and ball_list[(i+1)%2].finish==0:
-                        ballcollision(ball_list[i],ball_list[(i+1)%2])
+                    if ball_list[i].turn==1:
+                        if ball_list[i].finish==0:
+                            if shottimer>=45:
+                                shot(ball_list[i])
+                                if ball_list[i].shot==1:
+                                    shottimer=0
+                            elif ball_list[i].shot==0 :
+                                shottimer+=1
+                            if (ball_list[i].shot==1 and ball_list[i].moving==False) :
+                                ball_list[i].shot=0
+                                ball_list[i].turn=0
+                                ball_list[(i+1)%2].turn=1
+                        else:
+                            ball_list[(i+1)%2].turn=1
                     
-            if (ball1.finish + ball2.finish)==2:
-                level_list[level_number].finished=True
-                if level_list[level_number].finished:
-                        
-                        level_number+=1
-                        for i in range(2):
-                            ball_list[(i+1)%2].finish=0
-                        ball1.turn=1
-                        if level_number <= len(level_list)-1:
-                            ball1.x= level_list[level_number].ball1x
-                            ball1.y= level_list[level_number].ball1y
-                            ball2.x= level_list[level_number].ball2x
-                            ball2.y= level_list[level_number].ball2y
+                    if ball_list[i].finish==0:
+                        movement(ball_list[i])
+                        ball_list[i].draw(screen)
 
+                        border_collision(ball_list[i])
+                        if ball_list[i].finish==0 and ball_list[(i+1)%2].finish==0:
+                            ballcollision(ball_list[i],ball_list[(i+1)%2])
+                        
+                if (ball1.finish + ball2.finish)==2:
+                    level_list[level_number].finished=True
+                    if level_list[level_number].finished:
+                            
+                            level_number+=1
+                            for i in range(2):
+                                ball_list[(i+1)%2].finish=0
+                            ball1.turn=1
+                            if level_number <= len(level_list)-1:
+                                ball1.x= level_list[level_number].ball1x
+                                ball1.y= level_list[level_number].ball1y
+                                ball2.x= level_list[level_number].ball2x
+                                ball2.y= level_list[level_number].ball2y
+            else:
+                timer+=1
 
 
             
@@ -989,121 +996,122 @@ while True:
 
         #tři míčky
         if game3[0]:
-
-             #level 
-            screen.fill("chartreuse3")
-            if level_number> len(level_list)-1:
-                            tabulka3[0]=True
-                            game3[0]=False
-    
-            else:
-                level_list[level_number].run(ball_list)
-            
-            #míček
-            for i in range(3):
-                if ball_list[i].turn == 0 and ball_list[(i + 1) % 3].turn == 0 and ball_list[(i + 2) % 3].turn == 0:
-                    ball_list[i].turn = 1
-             
+            if timer>5:
+                #level 
+                screen.fill("chartreuse3")
+                if level_number> len(level_list)-1:
+                                tabulka3[0]=True
+                                game3[0]=False
+        
+                else:
+                    level_list[level_number].run(ball_list)
                 
-                
-                
-                if ball_list[i].turn==1:
-                    if ball_list[i].finish==0:
-                        shot(ball_list[i])
-                        if (ball_list[i].shot==1 and ball_list[i].moving==False) :
-                            ball_list[i].shot=0
+                #míček
+                for i in range(3):
+                    if ball_list[i].turn == 0 and ball_list[(i + 1) % 3].turn == 0 and ball_list[(i + 2) % 3].turn == 0:
+                        ball_list[i].turn = 1
+                                
+                    if ball_list[i].turn==1:
+                        if ball_list[i].finish==0:
+                            if shottimer>=45:
+                                shot(ball_list[i])
+                                if ball_list[i].shot==1:
+                                    shottimer=0
+                            elif ball_list[i].shot==0 :
+                                shottimer+=1
+                            if (ball_list[i].shot==1 and ball_list[i].moving==False) :
+                                ball_list[i].shot=0
+                                ball_list[i].turn=0
+                                ball_list[(i+1)%3].turn=1
+                        else:
                             ball_list[i].turn=0
                             ball_list[(i+1)%3].turn=1
-                    else:
-                        ball_list[i].turn=0
-                        ball_list[(i+1)%3].turn=1
-                
-                if ball_list[i].finish==0:
-                    movement(ball_list[i])
-                    ball_list[i].draw(screen)
-
-                    border_collision(ball_list[i])
-                    if ball_list[i].finish==0 and ball_list[(i+1)%3].finish==0:
-                        ballcollision(ball_list[i],ball_list[(i+1)%3])
-                
-            if (ball1.finish + ball2.finish + ball3.finish)==3:
-                level_list[level_number].finished=True
-                if level_list[level_number].finished:
-                        level_number+=1
-                        for i in range(3):
-                            ball_list[(i+1)%3].finish=0
-                        ball1.turn=1
-                        if level_number <= len(level_list)-1:
-                            ball1.x= level_list[level_number].ball1x
-                            ball1.y= level_list[level_number].ball1y
-                            ball2.x= level_list[level_number].ball2x
-                            ball2.y= level_list[level_number].ball2y
-                            ball3.x= level_list[level_number].ball3x
-                            ball3.y= level_list[level_number].ball3y
-
-
-
-
                     
+                    if ball_list[i].finish==0:
+                        movement(ball_list[i])
+                        ball_list[i].draw(screen)
+
+                        border_collision(ball_list[i])
+                        if ball_list[i].finish==0 and ball_list[(i+1)%3].finish==0:
+                            ballcollision(ball_list[i],ball_list[(i+1)%3])
+                    
+                if (ball1.finish + ball2.finish + ball3.finish)==3:
+                    level_list[level_number].finished=True
+                    if level_list[level_number].finished:
+                            level_number+=1
+                            for i in range(3):
+                                ball_list[(i+1)%3].finish=0
+                            ball1.turn=1
+                            if level_number <= len(level_list)-1:
+                                ball1.x= level_list[level_number].ball1x
+                                ball1.y= level_list[level_number].ball1y
+                                ball2.x= level_list[level_number].ball2x
+                                ball2.y= level_list[level_number].ball2y
+                                ball3.x= level_list[level_number].ball3x
+                                ball3.y= level_list[level_number].ball3y
+            else:
+                timer+=1
+             
         #čtyři míčky
         if game4[0]:
-             #level 
-            screen.fill("chartreuse3")
-            if level_number> len(level_list)-1:
-                            tabulka2[0]=True
-                            game2[0]=False
-    
-            else:
-                level_list[level_number].run(ball_list)
-
-
-
-
-
-            #míčeky
-            for i in range(4):
+            if timer>5: 
                 
-                if ball_list[i].turn==1:
-                    if ball_list[i].finish==0:
-                        shot(ball_list[i])
-                        if (ball_list[i].shot==1 and ball_list[i].moving==False) :
-                            ball_list[i].shot=0
+                #level 
+                screen.fill("chartreuse3")
+                if level_number> len(level_list)-1:
+                                tabulka2[0]=True
+                                game2[0]=False
+        
+                else:
+                    level_list[level_number].run(ball_list)
+                #míčeky
+                for i in range(4):
+                    
+                    if ball_list[i].turn==1:
+                        if ball_list[i].finish==0:
+                            if shottimer>=45:
+                                shot(ball_list[i])
+                                if ball_list[i].shot==1:
+                                    shottimer=0
+                            elif ball_list[i].shot==0 :
+                                shottimer+=1
+                            if (ball_list[i].shot==1 and ball_list[i].moving==False) :
+                                ball_list[i].shot=0
+                                ball_list[i].turn=0
+                                ball_list[(i+1)%4].turn=1
+                                
+                        else:
                             ball_list[i].turn=0
                             ball_list[(i+1)%4].turn=1
-                            
-                    else:
-                        ball_list[i].turn=0
-                        ball_list[(i+1)%4].turn=1
-                        print("snaha o předání")
+                            print("snaha o předání")
+                    
+                    if ball_list[i].finish==0:
+                        movement(ball_list[i])
+                        ball_list[i].draw(screen)
+                        border_collision(ball_list[i])
+                        if ball_list[i].finish==0 and ball_list[(i+1)%4].finish==0:
+                            ballcollision(ball_list[i],ball_list[(i+1)%4])
+                            ballcollision(ball_list[1],ball_list[3])
+                            ballcollision(ball_list[2],ball_list[0])
                 
-                if ball_list[i].finish==0:
-                    movement(ball_list[i])
-                    ball_list[i].draw(screen)
-                    border_collision(ball_list[i])
-                    if ball_list[i].finish==0 and ball_list[(i+1)%4].finish==0:
-                        ballcollision(ball_list[i],ball_list[(i+1)%4])
-                        ballcollision(ball_list[1],ball_list[3])
-                        ballcollision(ball_list[2],ball_list[0])
-            
-            if (ball1.finish + ball2.finish + ball3.finish + ball4.finish)==4:
-                level_list[level_number].finished=True
-                if level_list[level_number].finished:
-                        level_number+=1
-                        for i in range(4):
-                            ball_list[(i+1)%4].finish=0
-                        ball1.turn=1
-                        if level_number <= len(level_list)-1:
-                            ball1.x= level_list[level_number].ball1x
-                            ball1.y= level_list[level_number].ball1y
-                            ball2.x= level_list[level_number].ball2x
-                            ball2.y= level_list[level_number].ball2y
-                            ball3.x= level_list[level_number].ball3x
-                            ball3.y= level_list[level_number].ball3y
-                            ball4.x= level_list[level_number].ball4x
-                            ball4.y= level_list[level_number].ball4y
-
-
-
+                if (ball1.finish + ball2.finish + ball3.finish + ball4.finish)==4:
+                    level_list[level_number].finished=True
+                    if level_list[level_number].finished:
+                            level_number+=1
+                            for i in range(4):
+                                ball_list[(i+1)%4].finish=0
+                            ball1.turn=1
+                            if level_number <= len(level_list)-1:
+                                ball1.x= level_list[level_number].ball1x
+                                ball1.y= level_list[level_number].ball1y
+                                ball2.x= level_list[level_number].ball2x
+                                ball2.y= level_list[level_number].ball2y
+                                ball3.x= level_list[level_number].ball3x
+                                ball3.y= level_list[level_number].ball3y
+                                ball4.x= level_list[level_number].ball4x
+                                ball4.y= level_list[level_number].ball4y
+            else:
+                timer+=1
 
     #nastavení fps       
     clock.tick(fps)
