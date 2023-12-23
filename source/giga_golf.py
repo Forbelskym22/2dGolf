@@ -520,6 +520,7 @@ current_power = min_power
 power_increment = 0.05
 increasing_power = True
 timer=0
+shottimer=45
 level_number=0
 
 #----
@@ -876,43 +877,47 @@ while True:
         if game1[0]:
         #level 
             if timer>5:
-                screen.fill("chartreuse3")
-                
-                if level_number> len(level_list)-1:
-                            tabulka1[0]=True
-                            game1[0]=False
-                
-                else:
-                    level_list[level_number].run(ball_list)
-
-
-                #míček
-                for i in range(1):
-                    #střídání levelů
-                    if ball_list[i].finish == 0:
-                        border_collision(ball_list[i])
-                        movement(ball_list[i])
-                        shot(ball_list[i])
-                        ball_list[i].draw(screen)
-                    else:
-                        level_list[level_number].finished=True
-                        if level_list[level_number].finished:
-                                
-                                level_number+=1
-                                for i in range(1):
-                                    ball_list[i].finish=0
-                                ball1.turn=1
-                                ball_list[i].finish =0
-                                if level_number <= len(level_list)-1:
-                                    ball1.x= level_list[level_number].ball1x
-                                    ball1.y= level_list[level_number].ball1y
-
-
                 
 
-            
-
+                    screen.fill("chartreuse3")
                     
+                    if level_number> len(level_list)-1:
+                                tabulka1[0]=True
+                                game1[0]=False
+                    
+                    else:
+                        level_list[level_number].run(ball_list)
+
+
+                    #míček
+                    for i in range(1):
+                        #střídání levelů
+                        if ball_list[i].finish == 0:
+                                border_collision(ball_list[i])
+                                movement(ball_list[i])
+                                if shottimer>=45:
+                                    shot(ball_list[i])
+                                    if ball_list[i].shot==1:
+                                        shottimer=0
+                                elif ball_list[i].shot==0 :
+                                    shottimer+=1
+
+                                if (ball_list[i].shot==1 and ball_list[i].moving==False) :
+                                    ball_list[i].shot=0
+
+                                ball_list[i].draw(screen)
+                        else:
+                            level_list[level_number].finished=True
+                            if level_list[level_number].finished:
+                                    
+                                    level_number+=1
+                                    for i in range(1):
+                                        ball_list[i].finish=0
+                                    ball1.turn=1
+                                    ball_list[i].finish =0
+                                    if level_number <= len(level_list)-1:
+                                        ball1.x= level_list[level_number].ball1x
+                                        ball1.y= level_list[level_number].ball1y
 
             else:
                 timer+=1
