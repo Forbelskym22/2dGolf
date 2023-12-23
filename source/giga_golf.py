@@ -516,7 +516,7 @@ c4 = button((resolution_x/2)+230,(resolution_y/2)+300,80,40,str(ball4.placement)
 #---- TABULKA INFO INSIDE 3
 
 
-fps=600
+fps=60
 clock=pygame.time.Clock()
 min_power = 1
 max_power = 10
@@ -1155,8 +1155,8 @@ while True:
                         ball1.placement = "1."  
                         tabulka4[0]=True
                         game4[0]=False
-                        
-                                                      
+
+
                     elif ball4.shots > ball3.shots > ball1.shots > ball2.shots:
                         ball4.placement = "4."
                         ball3.placement = "3."
@@ -1378,8 +1378,11 @@ while True:
                         border_collision(ball_list[i])
                         if ball_list[i].finish==0 and ball_list[(i+1)%4].finish==0:
                             ballcollision(ball_list[i],ball_list[(i+1)%4])
-                            ballcollision(ball_list[1],ball_list[3])
-                            ballcollision(ball_list[2],ball_list[0])
+                                
+                            if ball2.finish+ball4.finish==0:
+                                ballcollision(ball_list[1],ball_list[3])
+                            if ball1.finish+ball3.finish==0:
+                                ballcollision(ball_list[2],ball_list[0])
                 
                 if (ball1.finish + ball2.finish + ball3.finish + ball4.finish)==4:
                     level_list[level_number].finished=True
